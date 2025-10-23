@@ -1,0 +1,162 @@
+# Lab 1 - Proxmox installation and configuration
+
+## Initial Access
+
+We connected to the jump server via RDP at `193.190.65.82:33891` using credentials `stu02/Test1234!`. We accepted the security certificate and immediately changed the default password.
+
+---
+
+## Part 1: pfSense Firewall Installation
+
+### Initial Setup
+
+We accessed `https://hyp-01.lab.ephec-ti.be` and started the VM `fwns0201`. Before installation, we noted the MAC address of the interface attached to **stuWan** from the Hardware tab.
+
+### Installation Process
+
+We launched the pfSense installer from the Console tab and used **Shift + U** and arrow keys to navigate through the NetGate installer menus.
+
+During installation, we configured the WAN interface:
+
+- Selected the interface matching the stuWan MAC address
+- Set static IP: `172.31.90.2/24`
+- Gateway: `172.31.90.254`
+- DNS: `172.31.90.254`
+
+⚠️ **Critical Issue**: We initially configured the gateway as `192.31.90.254` instead of `172.31.90.254`, which caused connectivity failures later.
+
+We did NOT configure the LAN interface during installation.
+
+### Post-Installation Interface Assignment
+
+After reboot, we assigned interfaces through the CLI:
+
+- **WAN**: Interface attached to stuWan
+- **LAN**: Interface attached to stuMgm → IP `172.31.80.202/24`
+- **OPT1**: Remaining interface
+
+We made sure NOT to enable DHCP on any interface during CLI configuration.
+
+---
+
+## Part 2: pfSense GUI Configuration
+
+### Access and Initial Config
+
+We accessed the pfSense web interface at `https://172.31.80.202` using default credentials `admin/pfsense`. The XRDP password remained the default throughout.
+
+We renamed the interfaces for clarity:
+
+- LAN → **MGM** (Management)
+- OPT1 → **VMNet**
+
+### VLAN Configuration
+
+We created a VLAN interface:
+
+- Parent: VMNet (OPT1)
+- VLAN Tag: `20` (GID0 = 20 for group 2)
+- This became interface OPT2
+
+We configured OPT2:
+
+- Enabled the interface
+- IP: `10.2.0.1/24`
+
+### Firewall Rules
+
+We created an allow any/any rule on the OPT2 interface to permit VM traffic.
+
+### DHCP Server
+
+We enabled DHCP on OPT2:
+
+- Range: `10.2.0.100` to `10.2.0.200`
+
+### Connectivity Testing
+
+We tested connectivity from pfSense:
+
+1. **First attempt failed** - ping to `1.1.1.1` and `www.google.com` didn't work
+2. We discovered the gateway was set to `192.31.90.254` instead of `172.31.90.254`
+3. After correcting to `172.31.90.254`, both pings succeeded
+
+**pfSense configuration was complete.**
+
+---
+
+## Part 3: Proxmox Installation
+
+### VM Setup
+
+We started VM `hyp0201` from `https://hyp-01.lab.ephec-ti.be` and selected the graphical installation option.
+
+### Installation Configuration
+
+We selected the **8GB disk** for the system installation.
+
+We configured the network settings:
+
+- Identified the correct interface by checking MAC address in Hardware tab (stuMgm interface)
+- Hostname: `hyps0201.lab.ephec-ti.be`
+- IP: `172.31.80.2/24`
+- Gateway: `172.31.80.254`
+- DNS: `172.31.80.254`
+
+We set the root password (used our "AC" password) and provided an email address for the administrator account.
+
+We ignored the low disk space warning during installation.
+
+---
+
+## Part 4: Proxmox Configuration
+
+### Initial Access
+
+We accessed Proxmox GUI at `https://172.31.80.2:8006` using `root` and the AC password we set during installation.
+
+### Network Bridge
+
+We created a Linux Bridge named `vmnets`:
+
+- No IP address assigned
+- VLAN aware: enabled
+- Bridge port: interface connected to stuVmNet (verified MAC address)
+- Applied configuration changes
+
+### ZFS Storage
+
+We created a ZFS pool in RAID 1 (Mirror) using the two available disks (not the 8GB system disk).
+
+### ISO Download
+
+We downloaded the Debian netinstall ISO to the local storage:
+
+```
+https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.1.0-amd64-netinst.iso
+```
+
+---
+
+## Part 5: Validation
+
+### VLAN Testing
+
+We created a VLAN interface on Proxmox for testing:
+
+- Name: `vmnets.20` (automatically set parent and VLAN tag)
+- IP: `10.2.0.253/24`
+- Applied configuration
+
+From the Proxmox shell, we successfully pinged pfSense at `10.2.0.1`, confirming VLAN connectivity.
+
+### Test VM Deployment
+
+We created a test VM with these specifications:
+
+- OS: Debian ISO
+- Disk: 8GB, VirtIO Block, on ZFS storage
+- Network: Bridge `vmnets`, VLAN tag `20`, firewall disabled
+
+We installed Debian on the VM. The VM automatically received an IP via DHCP in the `10.2.0.x` range and had full internet connectivity.
+
