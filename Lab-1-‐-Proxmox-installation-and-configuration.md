@@ -178,4 +178,8 @@ We created a test VM with these specifications:
 We installed Debian on the VM.  
 The VM automatically received an IP via DHCP in the `10.2.0.x` range and had full internet connectivity.
 
+![7](https://github.com/NicoHoed/Admin-III/blob/main/doc/Capture_decran_2025-10-20_161410.png)
+
+![8](https://github.com/NicoHoed/Admin-III/blob/main/doc/Capture_decran_2025-10-20_163615.png)
+
 </details>
