@@ -163,6 +163,8 @@ We created a VLAN interface on Proxmox for testing:
 
 ![5](https://github.com/NicoHoed/Admin-III/blob/main/doc/Capture_decran_2025-10-20_160809.png)
 
+![5-2](https://github.com/NicoHoed/Admin-III/blob/main/doc/Capture_decran_2025-10-20_160903.png)
+
 From the Proxmox shell, we successfully pinged pfSense at `10.2.0.1`, confirming VLAN connectivity.
 
 ### Test VM Deployment
