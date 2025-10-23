@@ -6,8 +6,6 @@ We accepted the security certificate and immediately changed the default passwor
 
 </details>
 
----
-
 <details>
 <summary><h2>Part 1: pfSense Firewall Installation</h2></summary>
 
@@ -42,8 +40,6 @@ After reboot, we assigned interfaces through the CLI:
 We made sure **NOT** to enable DHCP on any interface during CLI configuration.
 
 </details>
-
----
 
 <details>
 <summary><h2>Part 2: pfSense GUI Configuration</h2></summary>
@@ -93,8 +89,6 @@ We tested connectivity from pfSense:
 
 </details>
 
----
-
 <details>
 <summary><h2>Part 3: Proxmox Installation</h2></summary>
 
@@ -119,8 +113,6 @@ We set the root password (used our "AC" password) and provided an email address 
 We ignored the low disk space warning during installation.
 
 </details>
-
----
 
 <details>
 <summary><h2>Part 4: Proxmox Configuration</h2></summary>
@@ -150,8 +142,6 @@ https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.1.0-amd64-ne
 
 
 </details>
-
----
 
 <details>
 <summary><h2>Part 5: Validation</h2></summary>
