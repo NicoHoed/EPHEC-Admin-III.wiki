@@ -1,5 +1,3 @@
-# Lab 1 - Proxmox installation and configuration
-
 ## Initial Access
 
 We connected to the jump server via RDP at `193.190.65.82:33891` using credentials `stu02/Test1234!`. We accepted the security certificate and immediately changed the default password.
