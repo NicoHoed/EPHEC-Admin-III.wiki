@@ -39,6 +39,8 @@ After reboot, we assigned interfaces through the CLI:
 
 We made sure **NOT** to enable DHCP on any interface during CLI configuration.
 
+![1](https://github.com/NicoHoed/Admin-III/blob/main/doc/Capture_decran_2025-09-29_160525.png)
+
 </details>
 
 <details>
