@@ -89,6 +89,8 @@ We tested connectivity from pfSense:
 
 **pfSense configuration was complete.**
 
+![2](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-10-23%20at%2017.42.08.png)
+
 </details>
 
 <details>
