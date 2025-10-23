@@ -138,12 +138,15 @@ We created a Linux Bridge named `vmnets`:
 
 We created a ZFS pool in RAID 1 (Mirror) using the two available disks (not the 8GB system disk).
 
+![3](https://github.com/NicoHoed/Admin-III/blob/main/doc/Capture_decran_2025-10-20_160113.png)
+
 ### ISO Download
 
 We downloaded the Debian netinstall ISO to the local storage:
 
 https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.1.0-amd64-netinst.iso
 
+![4](https://github.com/NicoHoed/Admin-III/blob/main/doc/Capture_decran_2025-10-20_160341.png)
 
 </details>
 
@@ -158,6 +161,8 @@ We created a VLAN interface on Proxmox for testing:
 - IP: `10.2.0.253/24`
 - Applied configuration
 
+![5](https://github.com/NicoHoed/Admin-III/blob/main/doc/Capture_decran_2025-10-20_160809.png)
+
 From the Proxmox shell, we successfully pinged pfSense at `10.2.0.1`, confirming VLAN connectivity.
 
 ### Test VM Deployment
@@ -167,6 +172,8 @@ We created a test VM with these specifications:
 - OS: Debian ISO  
 - Disk: 8GB, VirtIO Block, on ZFS storage  
 - Network: Bridge `vmnets`, VLAN tag `20`, firewall disabled
+
+![6](https://github.com/NicoHoed/Admin-III/blob/main/doc/Capture_decran_2025-10-20_161316.png)
 
 We installed Debian on the VM.  
 The VM automatically received an IP via DHCP in the `10.2.0.x` range and had full internet connectivity.
