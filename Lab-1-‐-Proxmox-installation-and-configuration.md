@@ -1,14 +1,20 @@
-## Initial Access
+<details>
+<summary><h2>Initial Access</h2></summary>
 
-We connected to the jump server via RDP at `193.190.65.82:33891` using credentials `stu02/Test1234!`. We accepted the security certificate and immediately changed the default password.
+We connected to the jump server via RDP at `193.190.65.82:33891` using credentials `stu02/Test1234!`.  
+We accepted the security certificate and immediately changed the default password.
+
+</details>
 
 ---
 
-## Part 1: pfSense Firewall Installation
+<details>
+<summary><h2>Part 1: pfSense Firewall Installation</h2></summary>
 
 ### Initial Setup
 
-We accessed `https://hyp-01.lab.ephec-ti.be` and started the VM `fwns0201`. Before installation, we noted the MAC address of the interface attached to **stuWan** from the Hardware tab.
+We accessed `https://hyp-01.lab.ephec-ti.be` and started the VM `fwns0201`.  
+Before installation, we noted the MAC address of the interface attached to **stuWan** from the Hardware tab.
 
 ### Installation Process
 
@@ -29,19 +35,23 @@ We did NOT configure the LAN interface during installation.
 
 After reboot, we assigned interfaces through the CLI:
 
-- **WAN**: Interface attached to stuWan
-- **LAN**: Interface attached to stuMgm → IP `172.31.80.202/24`
+- **WAN**: Interface attached to stuWan  
+- **LAN**: Interface attached to stuMgm → IP `172.31.80.202/24`  
 - **OPT1**: Remaining interface
 
-We made sure NOT to enable DHCP on any interface during CLI configuration.
+We made sure **NOT** to enable DHCP on any interface during CLI configuration.
+
+</details>
 
 ---
 
-## Part 2: pfSense GUI Configuration
+<details>
+<summary><h2>Part 2: pfSense GUI Configuration</h2></summary>
 
 ### Access and Initial Config
 
-We accessed the pfSense web interface at `https://172.31.80.202` using default credentials `admin/pfsense`. The XRDP password remained the default throughout.
+We accessed the pfSense web interface at `https://172.31.80.202` using default credentials `admin/pfsense`.  
+The XRDP password remained the default throughout.
 
 We renamed the interfaces for clarity:
 
@@ -75,15 +85,18 @@ We enabled DHCP on OPT2:
 
 We tested connectivity from pfSense:
 
-1. **First attempt failed** - ping to `1.1.1.1` and `www.google.com` didn't work
-2. We discovered the gateway was set to `192.31.90.254` instead of `172.31.90.254`
+1. **First attempt failed** - ping to `1.1.1.1` and `www.google.com` didn't work  
+2. We discovered the gateway was set to `192.31.90.254` instead of `172.31.90.254`  
 3. After correcting to `172.31.90.254`, both pings succeeded
 
 **pfSense configuration was complete.**
 
+</details>
+
 ---
 
-## Part 3: Proxmox Installation
+<details>
+<summary><h2>Part 3: Proxmox Installation</h2></summary>
 
 ### VM Setup
 
@@ -105,9 +118,12 @@ We set the root password (used our "AC" password) and provided an email address 
 
 We ignored the low disk space warning during installation.
 
+</details>
+
 ---
 
-## Part 4: Proxmox Configuration
+<details>
+<summary><h2>Part 4: Proxmox Configuration</h2></summary>
 
 ### Initial Access
 
@@ -130,13 +146,15 @@ We created a ZFS pool in RAID 1 (Mirror) using the two available disks (not the 
 
 We downloaded the Debian netinstall ISO to the local storage:
 
-```
 https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.1.0-amd64-netinst.iso
-```
+
+
+</details>
 
 ---
 
-## Part 5: Validation
+<details>
+<summary><h2>Part 5: Validation</h2></summary>
 
 ### VLAN Testing
 
@@ -152,9 +170,11 @@ From the Proxmox shell, we successfully pinged pfSense at `10.2.0.1`, confirming
 
 We created a test VM with these specifications:
 
-- OS: Debian ISO
-- Disk: 8GB, VirtIO Block, on ZFS storage
+- OS: Debian ISO  
+- Disk: 8GB, VirtIO Block, on ZFS storage  
 - Network: Bridge `vmnets`, VLAN tag `20`, firewall disabled
 
-We installed Debian on the VM. The VM automatically received an IP via DHCP in the `10.2.0.x` range and had full internet connectivity.
+We installed Debian on the VM.  
+The VM automatically received an IP via DHCP in the `10.2.0.x` range and had full internet connectivity.
 
+</details>
