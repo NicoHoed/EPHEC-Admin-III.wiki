@@ -7,7 +7,7 @@ We accepted the security certificate and immediately changed the default passwor
 </details>
 
 <details>
-<summary><h2>Part 1: pfSense Firewall Installation</h2></summary>
+<summary><h2>PfSense Firewall Installation</h2></summary>
 
 ### Initial Setup
 
@@ -42,7 +42,7 @@ We made sure **NOT** to enable DHCP on any interface during CLI configuration.
 </details>
 
 <details>
-<summary><h2>Part 2: pfSense GUI Configuration</h2></summary>
+<summary><h2>PfSense GUI Configuration</h2></summary>
 
 ### Access and Initial Config
 
@@ -90,7 +90,7 @@ We tested connectivity from pfSense:
 </details>
 
 <details>
-<summary><h2>Part 3: Proxmox Installation</h2></summary>
+<summary><h2>Proxmox Installation</h2></summary>
 
 ### VM Setup
 
@@ -115,7 +115,7 @@ We ignored the low disk space warning during installation.
 </details>
 
 <details>
-<summary><h2>Part 4: Proxmox Configuration</h2></summary>
+<summary><h2>Proxmox Configuration</h2></summary>
 
 ### Initial Access
 
@@ -144,7 +144,7 @@ https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.1.0-amd64-ne
 </details>
 
 <details>
-<summary><h2>Part 5: Validation</h2></summary>
+<summary><h2>Validation</h2></summary>
 
 ### VLAN Testing
 
