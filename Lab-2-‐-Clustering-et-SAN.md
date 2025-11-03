@@ -18,15 +18,20 @@ Due to insufficient preparation and not fully reading the lab instructions, we m
 
 When attempting to join the second hypervisor to the cluster, we encountered the following error:
 
+![alt](https://github.com/NicoHoed/Admin-III/blob/main/doc/Pasted%20image%2020251102212341.png)
 
 > `* this host already contains virtual guests`
 > **Root Cause**: Proxmox does not allow a hypervisor with existing virtual machines to join a cluster. The cluster join process requires a clean hypervisor.
 
 We deleted the VM from hyp0202 and successfully joined the hypervisor to the cluster on the second attempt.
 
+![alt](https://github.com/NicoHoed/Admin-III/blob/main/doc/Pasted%20image%2020251102212915.png)
+
 ### VM Deployment
 
 After successfully creating the cluster, we deployed a second VM on hyp0201 (the first hypervisor) for testing and validation purposes. This setup allowed us to test live migration between nodes.
+
+![alt](https://github.com/NicoHoed/Admin-III/blob/main/doc/Pasted%20image%2020251102214536.png)
 
 ## Network Configuration
 
@@ -56,7 +61,7 @@ After obtaining the cluster join information from hyp0201, we successfully joine
 
 We configured the cluster migration settings to use the dedicated migration bridge, ensuring that VM migration traffic does not interfere with management or storage operations.
 
-**Configuration Path**: Datacenter > Options > Migration Settings
+![alt](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-03%20at%2010.04.13.png)
 
 ## Storage Configuration
 
@@ -64,29 +69,33 @@ We configured the cluster migration settings to use the dedicated migration brid
 
 We added the iSCSI storage target to the cluster with the following configuration:
 
-
+![alt](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-03%20at%2010.08.52.png)
 
 ### LVM Storage
 
 We created an LVM storage layer on top of the iSCSI target:
 
+![alt](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-03%20at%2010.11.07.png)
 
 ## Validation and Testing
 
 We verified network connectivity from one of the VMs with the ping command :
 
+![alt](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-03%20at%2010.14.07.png)
+
 We performed a live migration of a VM from hyp0201 to hyp0202:
 
-**Process**:
-1. Selected the VM in the Proxmox GUI
-2. Right-clicked and selected "Migrate"
-3. Chose hyp0202 as the destination node
-4. Selected the LVM storage as the target storage
-5. Initiated the migration
+![alt](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-03%20at%2010.14.50.png)
+
+![alt](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-03%20at%2010.15.29.png)
+
+![alt](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-03%20at%2010.16.45.png)
 
 ### Migration Results
 
 During and after the migration, we monitored connectivity by running a ping test with 90 packets:
+
+![alt](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-03%20at%2010.17.49.png)
 
 **Results**:
 - Total packets sent: 90
