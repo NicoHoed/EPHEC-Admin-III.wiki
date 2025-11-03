@@ -1,6 +1,6 @@
-BEN LHAJ Rayane
-EL MAZANI Mohamed Mokhtar
-HOEDENAEKEN Nicolas
+BEN LHAJ Rayane\
+EL MAZANI Mohamed Mokhtar\
+HOEDENAEKEN Nicolas\
 ZEBIRI Saâd
 
 <details>
