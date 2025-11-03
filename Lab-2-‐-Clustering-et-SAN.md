@@ -1,8 +1,12 @@
-## Overview
+<details>
+<summary><h2>Overview</h2></summary>
 
 This lab focused on setting up a Proxmox cluster with two hypervisors and configuring shared storage using iSCSI and LVM. The goal was to enable live VM migration between nodes and ensure high availability across the infrastructure.
 
-## Initial Setup
+</details>
+
+<details>
+<summary><h2>Initial Setup</h2></summary>
 
 ### Creating the Second Hypervisor
 
@@ -12,28 +16,35 @@ We began by installing a second Proxmox hypervisor (hyp0202) following the same 
 
 Following the same process from Lab 1, we created a second Debian VM on one of the hypervisors for testing purposes.
 
-## Initial Mistake and Resolution
+</details>
+
+<details>
+<summary><h2>Initial Mistake and Resolution</h2></summary>
 
 Due to insufficient preparation and not fully reading the lab instructions, we made a critical mistake: we created the second VM on the second hypervisor (hyp0202) instead of keeping it on the first one (hyp0201).
 
 When attempting to join the second hypervisor to the cluster, we encountered the following error:
 
-![alt](https://github.com/NicoHoed/Admin-III/blob/main/doc/Pasted%20image%2020251102212341.png)
+![error-cluster-join](https://github.com/NicoHoed/Admin-III/blob/main/doc/Pasted%20image%2020251102212341.png)
 
 > `* this host already contains virtual guests`
-> **Root Cause**: Proxmox does not allow a hypervisor with existing virtual machines to join a cluster. The cluster join process requires a clean hypervisor.
+> 
+> Proxmox does not allow a hypervisor with existing virtual machines to join a cluster. The cluster join process requires a clean hypervisor.
 
 We deleted the VM from hyp0202 and successfully joined the hypervisor to the cluster on the second attempt.
 
-![alt](https://github.com/NicoHoed/Admin-III/blob/main/doc/Pasted%20image%2020251102212915.png)
+![cluster-join-success](https://github.com/NicoHoed/Admin-III/blob/main/doc/Pasted%20image%2020251102212915.png)
 
 ### VM Deployment
 
 After successfully creating the cluster, we deployed a second VM on hyp0201 (the first hypervisor) for testing and validation purposes. This setup allowed us to test live migration between nodes.
 
-![alt](https://github.com/NicoHoed/Admin-III/blob/main/doc/Pasted%20image%2020251102214536.png)
+![vm-deployment](https://github.com/NicoHoed/Admin-III/blob/main/doc/Pasted%20image%2020251102214536.png)
 
-## Network Configuration
+</details>
+
+<details>
+<summary><h2>Network Configuration</h2></summary>
 
 ### Bridge Setup
 
@@ -49,7 +60,10 @@ Both hypervisors were configured with three dedicated network bridges:
 
 3. **VM Network Bridge**: VLAN-aware bridge for virtual machine traffic (no IP)
 
-## Cluster Configuration
+</details>
+
+<details>
+<summary><h2>Cluster Configuration</h2></summary>
 
 We created a cluster on the first hypervisor (hyp0201) using the migration bridge as the cluster network interface.
 
@@ -61,49 +75,58 @@ After obtaining the cluster join information from hyp0201, we successfully joine
 
 We configured the cluster migration settings to use the dedicated migration bridge, ensuring that VM migration traffic does not interfere with management or storage operations.
 
-![alt](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-03%20at%2010.04.13.png)
+![migration-settings](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-03%20at%2010.04.13.png)
 
-## Storage Configuration
+</details>
+
+<details>
+<summary><h2>Storage Configuration</h2></summary>
 
 ### iSCSI Connection
 
 We added the iSCSI storage target to the cluster with the following configuration:
 
-![alt](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-03%20at%2010.08.52.png)
+![iscsi-config](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-03%20at%2010.08.52.png)
 
 ### LVM Storage
 
 We created an LVM storage layer on top of the iSCSI target:
 
-![alt](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-03%20at%2010.11.07.png)
+![lvm-config](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-03%20at%2010.11.07.png)
 
-## Validation and Testing
+</details>
 
-We verified network connectivity from one of the VMs with the ping command :
+<details>
+<summary><h2>Validation and Testing</h2></summary>
 
-![alt](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-03%20at%2010.14.07.png)
+### Network Connectivity Test
+
+We verified network connectivity from one of the VMs with the ping command:
+
+![ping-test](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-03%20at%2010.14.07.png)
+
+### Live VM Migration
 
 We performed a live migration of a VM from hyp0201 to hyp0202:
 
-![alt](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-03%20at%2010.14.50.png)
+![migration-start](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-03%20at%2010.14.50.png)
 
-![alt](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-03%20at%2010.15.29.png)
+![migration-process](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-03%20at%2010.15.29.png)
 
-![alt](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-03%20at%2010.16.45.png)
+![migration-complete](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-03%20at%2010.16.45.png)
 
 ### Migration Results
 
 During and after the migration, we monitored connectivity by running a ping test with 90 packets:
 
-![alt](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-03%20at%2010.17.49.png)
+![migration-results](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-03%20at%2010.17.49.png)
 
-**Results**:
-- Total packets sent: 90
-- Packets lost: 3
-- Packet loss rate: **3,33%**
-- Migration status: **Successful**
+> - Total packets sent: 90
+> - Packets lost: 3
+> - Packet loss rate: **3.33%**
+> - Migration status: **Successful**
 
-**Analysis**: The minimal packet loss (3%) during migration demonstrates that live VM migration was successful. The brief connectivity interruption is expected and acceptable for production environments, confirming that the cluster and migration network were properly configured :)
+**The minimal packet loss (3%) during migration demonstrates that live VM migration was successful. The brief connectivity interruption is expected and acceptable for production environments, confirming that the cluster and migration network were properly configured.**
 
 ### Post-Migration Verification
 
@@ -111,4 +134,5 @@ After the migration completed:
 - The VM was confirmed to be running on hyp0202
 - Network connectivity was restored immediately
 
-The clustering and SAN configuration has been successfully completed with the following achievements
+The clustering and SAN configuration has been successfully completed.
+</details>
