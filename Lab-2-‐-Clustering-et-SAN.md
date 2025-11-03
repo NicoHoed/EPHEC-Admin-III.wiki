@@ -1,0 +1,107 @@
+# Lab 2: Clustering and SAN
+
+## Overview
+
+This lab focused on setting up a Proxmox cluster with two hypervisors and configuring shared storage using iSCSI and LVM. The goal was to enable live VM migration between nodes and ensure high availability across the infrastructure.
+
+## Initial Setup
+
+### Creating the Second Hypervisor
+
+We began by installing a second Proxmox hypervisor (hyp0202) following the same installation procedure as the first hypervisor from Lab 1.
+
+### Creating the Second Virtual Machine
+
+Following the same process from Lab 1, we created a second Debian VM on one of the hypervisors for testing purposes.
+
+## Initial Mistake and Resolution
+
+Due to insufficient preparation and not fully reading the lab instructions, we made a critical mistake: we created the second VM on the second hypervisor (hyp0202) instead of keeping it on the first one (hyp0201).
+
+When attempting to join the second hypervisor to the cluster, we encountered the following error:
+
+
+> `* this host already contains virtual guests`
+> **Root Cause**: Proxmox does not allow a hypervisor with existing virtual machines to join a cluster. The cluster join process requires a clean hypervisor.
+
+We deleted the VM from hyp0202 and successfully joined the hypervisor to the cluster on the second attempt.
+
+### VM Deployment
+
+After successfully creating the cluster, we deployed a second VM on hyp0201 (the first hypervisor) for testing and validation purposes. This setup allowed us to test live migration between nodes.
+
+## Network Configuration
+
+### Bridge Setup
+
+Both hypervisors were configured with three dedicated network bridges:
+
+1. **SAN Bridge** (MTU 9000): For high-speed storage communication
+   - hyp0201: `10.250.0.2/24`
+   - hyp0202: `10.250.0.102/24`
+
+2. **Migration Bridge**: Dedicated network for VM live migration
+   - hyp0201: `10.250.1.2/24`
+   - hyp0202: `10.250.1.102/24`
+
+3. **VM Network Bridge**: VLAN-aware bridge for virtual machine traffic (no IP)
+
+## Cluster Configuration
+
+We created a cluster on the first hypervisor (hyp0201) using the migration bridge as the cluster network interface.
+
+### Joining the Second Node
+
+After obtaining the cluster join information from hyp0201, we successfully joined hyp0202 to the cluster. Both nodes were then visible and operational within the Proxmox cluster interface.
+
+### Migration Settings
+
+We configured the cluster migration settings to use the dedicated migration bridge, ensuring that VM migration traffic does not interfere with management or storage operations.
+
+**Configuration Path**: Datacenter > Options > Migration Settings
+
+## Storage Configuration
+
+### iSCSI Connection
+
+We added the iSCSI storage target to the cluster with the following configuration:
+
+
+
+### LVM Storage
+
+We created an LVM storage layer on top of the iSCSI target:
+
+
+## Validation and Testing
+
+We verified network connectivity from one of the VMs with the ping command :
+
+We performed a live migration of a VM from hyp0201 to hyp0202:
+
+**Process**:
+1. Selected the VM in the Proxmox GUI
+2. Right-clicked and selected "Migrate"
+3. Chose hyp0202 as the destination node
+4. Selected the LVM storage as the target storage
+5. Initiated the migration
+
+### Migration Results
+
+During and after the migration, we monitored connectivity by running a ping test with 90 packets:
+
+**Results**:
+- Total packets sent: 90
+- Packets lost: 3
+- Packet loss rate: **3,33%**
+- Migration status: **Successful**
+
+**Analysis**: The minimal packet loss (3%) during migration demonstrates that live VM migration was successful. The brief connectivity interruption is expected and acceptable for production environments, confirming that the cluster and migration network were properly configured :)
+
+### Post-Migration Verification
+
+After the migration completed:
+- The VM was confirmed to be running on hyp0202
+- Network connectivity was restored immediately
+
+The clustering and SAN configuration has been successfully completed with the following achievements
