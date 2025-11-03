@@ -28,6 +28,8 @@ Following the same process from the first lab, we created a second Debian VM on 
 
 Due to insufficient preparation and not fully reading the lab instructions, we made a critical mistake: we created the second VM on the second hypervisor `hyp0202` instead of keeping it on the first one `hyp0201` :/
 
+![alt](https://github.com/NicoHoed/Admin-III/blob/main/doc/schemaErreur.pdf)
+
 When attempting to join the second hypervisor to the cluster, we encountered the following error:
 
 ![error-cluster-join](https://github.com/NicoHoed/Admin-III/blob/main/doc/Pasted%20image%2020251102212341.png)
@@ -45,6 +47,8 @@ We deleted the VM from `hyp0202` and successfully joined the hypervisor to the c
 After successfully creating the cluster, we deployed a second VM on `hyp0201` (the first hypervisor) for testing and validation purposes. This setup allowed us to test live migration between nodes.
 
 ![vm-deployment](https://github.com/NicoHoed/Admin-III/blob/main/doc/Pasted%20image%2020251102214536.png)
+
+![alt](https://github.com/NicoHoed/Admin-III/blob/main/doc/SchemaCorrect.pdf)
 
 </details>
 
@@ -113,6 +117,9 @@ We verified network connectivity from one of the VMs with the ping command:
 ### Live VM Migration
 
 We performed a live migration of a VM from `hyp0201` to `hyp0202`:
+
+![alt](https://github.com/NicoHoed/Admin-III/blob/main/doc/schemaBase.pdf)
+![alt](https://github.com/NicoHoed/Admin-III/blob/main/doc/schemaMigration.pdf)
 
 ![migration-start](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-03%20at%2010.14.50.png)
 
