@@ -1,5 +1,3 @@
-# Lab 2: Clustering and SAN
-
 ## Overview
 
 This lab focused on setting up a Proxmox cluster with two hypervisors and configuring shared storage using iSCSI and LVM. The goal was to enable live VM migration between nodes and ensure high availability across the infrastructure.
