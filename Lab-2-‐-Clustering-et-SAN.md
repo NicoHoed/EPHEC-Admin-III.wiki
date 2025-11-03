@@ -21,7 +21,7 @@ Following the same process from the first lab, we created a second Debian VM on 
 <details>
 <summary><h2>Initial Mistake and Resolution</h2></summary>
 
-Due to insufficient preparation and not fully reading the lab instructions, we made a critical mistake: we created the second VM on the second hypervisor (hyp0202) instead of keeping it on the first one (hyp0201).
+Due to insufficient preparation and not fully reading the lab instructions, we made a critical mistake: we created the second VM on the second hypervisor `hyp0202` instead of keeping it on the first one `hyp0201` :/
 
 When attempting to join the second hypervisor to the cluster, we encountered the following error:
 
@@ -31,13 +31,13 @@ When attempting to join the second hypervisor to the cluster, we encountered the
 > 
 > Proxmox does not allow a hypervisor with existing virtual machines to join a cluster. The cluster join process requires a clean hypervisor.
 
-We deleted the VM from hyp0202 and successfully joined the hypervisor to the cluster on the second attempt.
+We deleted the VM from `hyp0202` and successfully joined the hypervisor to the cluster on the second attempt.
 
 ![cluster-join-success](https://github.com/NicoHoed/Admin-III/blob/main/doc/Pasted%20image%2020251102212915.png)
 
 ### VM Deployment
 
-After successfully creating the cluster, we deployed a second VM on hyp0201 (the first hypervisor) for testing and validation purposes. This setup allowed us to test live migration between nodes.
+After successfully creating the cluster, we deployed a second VM on `hyp0201` (the first hypervisor) for testing and validation purposes. This setup allowed us to test live migration between nodes.
 
 ![vm-deployment](https://github.com/NicoHoed/Admin-III/blob/main/doc/Pasted%20image%2020251102214536.png)
 
@@ -50,26 +50,26 @@ After successfully creating the cluster, we deployed a second VM on hyp0201 (the
 
 Both hypervisors were configured with three dedicated network bridges:
 
-1. **SAN Bridge** (MTU 9000): For high-speed storage communication
-   - hyp0201: `10.250.0.2/24`
-   - hyp0202: `10.250.0.102/24`
+**SAN Bridge** (MTU 9000): For high-speed storage communication
+   - `hyp0201`: `10.250.0.2/24`
+   - `hyp0202`: `10.250.0.102/24`
 
-2. **Migration Bridge**: Dedicated network for VM live migration
-   - hyp0201: `10.250.1.2/24`
-   - hyp0202: `10.250.1.102/24`
+**Migration Bridge**: Dedicated network for VM live migration
+   - `hyp0201`: `10.250.1.2/24`
+   - `hyp0202`: `10.250.1.102/24`
 
-3. **VM Network Bridge**: VLAN-aware bridge for virtual machine traffic (no IP)
+**VM Network Bridge**: VLAN-aware bridge for virtual machine traffic (no IP)
 
 </details>
 
 <details>
 <summary><h2>Cluster Configuration</h2></summary>
 
-We created a cluster on the first hypervisor (hyp0201) using the migration bridge as the cluster network interface.
+We created a cluster on the first hypervisor (`hyp0201`) using the migration bridge as the cluster network interface.
 
 ### Joining the Second Node
 
-After obtaining the cluster join information from hyp0201, we successfully joined hyp0202 to the cluster. Both nodes were then visible and operational within the Proxmox cluster interface.
+After obtaining the cluster join information from hyp0201, we successfully joined `hyp0202` to the cluster. Both nodes were then visible and operational within the Proxmox cluster interface.
 
 ### Migration Settings
 
@@ -107,7 +107,7 @@ We verified network connectivity from one of the VMs with the ping command:
 
 ### Live VM Migration
 
-We performed a live migration of a VM from hyp0201 to hyp0202:
+We performed a live migration of a VM from `hyp0201` to `hyp0202`:
 
 ![migration-start](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-03%20at%2010.14.50.png)
 
@@ -121,17 +121,17 @@ During and after the migration, we monitored connectivity by running a ping test
 
 ![migration-results](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-03%20at%2010.17.49.png)
 
-> - Total packets sent: 90
-> - Packets lost: 3
-> - Packet loss rate: **3.33%**
-> - Migration status: **Successful**
+> - Total packets sent: `90`
+> - Packets lost: `3`
+> - Packet loss rate: `3.33%`
+> - Migration status: `Successful`
 
 **The minimal packet loss (3%) during migration demonstrates that live VM migration was successful. The brief connectivity interruption is expected and acceptable for production environments, confirming that the cluster and migration network were properly configured.**
 
 ### Post-Migration Verification
 
 After the migration completed:
-- The VM was confirmed to be running on hyp0202
+- The VM was confirmed to be running on `hyp0202`
 - Network connectivity was restored immediately
 
 The clustering and SAN configuration has been successfully completed.
