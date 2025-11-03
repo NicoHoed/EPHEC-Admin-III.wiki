@@ -10,11 +10,11 @@ This lab focused on setting up a Proxmox cluster with two hypervisors and config
 
 ### Creating the Second Hypervisor
 
-We began by installing a second Proxmox hypervisor (hyp0202) following the same installation procedure as the first hypervisor from Lab 1.
+We began by installing a second Proxmox hypervisor `hyp0202` following the same installation procedure as the first hypervisor from Lab 1.
 
 ### Creating the Second Virtual Machine
 
-Following the same process from Lab 1, we created a second Debian VM on one of the hypervisors for testing purposes.
+Following the same process from the first lab, we created a second Debian VM on the hypervisor (the one we have just created).
 
 </details>
 
