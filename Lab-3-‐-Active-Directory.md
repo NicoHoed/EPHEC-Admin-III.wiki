@@ -6,7 +6,7 @@ ZEBIRI Saâd
 <details>
 <summary><h2>Overview</h2></summary>
 
-This lab focused on deploying and configuring a complete Active Directory infrastructure on Windows Server 2025 within our Proxmox cluster. The goal was to set up a Domain Controller (DC) with integrated DNS, DHCP, and File Services, then join a client workstation to the domain and implement centralized management through Group Policy Objects (GPOs).[4][1]
+This lab focused on deploying and configuring a complete Active Directory infrastructure on Windows Server 2025 within our Proxmox cluster. The goal was to set up a Domain Controller (DC) with integrated DNS, DHCP, and File Services, then join a client workstation to the domain and implement centralized management through Group Policy Objects (GPOs).
 
 </details>
 
@@ -15,15 +15,15 @@ This lab focused on deploying and configuring a complete Active Directory infras
 
 ### Storage Issue and Resolution
 
-Before starting the lab, we encountered a critical issue with our existing ZFS storage taking up too much space. According to the lab instructions, we needed to store relatively large ISO files (Windows Server 2025 and VirtIO drivers).[1][4]
+Before starting the lab, we encountered a critical issue with our existing ZFS storage taking up too much space. According to the lab instructions, we needed to store relatively large ISO files (Windows Server 2025 and VirtIO drivers).
 
-**Problem**: The existing ZFS storage on local disks was consuming significant space and wasn't suitable for large ISOs.[4]
+**Problem**: The existing ZFS storage on local disks was consuming significant space and wasn't suitable for large ISOs.
 
-**Solution**: We decided to create a Directory storage instead of removing the ZFS pool (since we were using it for VMs from previous labs).[4]
+**Solution**: We decided to create a Directory storage instead of removing the ZFS pool (since we were using it for VMs from previous labs).
 
 ### Creating Directory Storage
 
-We created a new Directory storage at the hypervisor level (not Datacenter level, since we're in a cluster):[4]
+We created a new Directory storage at the hypervisor level (not Datacenter level, since we're in a cluster):
 
 ```bash
 ssh root@hyps0201
@@ -45,12 +45,12 @@ Then in Proxmox interface:
 
 ### Downloading Required ISOs
 
-We needed two ISOs for this lab:[1][4]
+We needed two ISOs for this lab:
 
 - Windows Server 2025 Standard Evaluation (provided by the school)
 - VirtIO drivers for Windows (`virtio-win.iso`) from https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso
 
-We uploaded both ISOs to the `local-iso` storage through the Proxmox interface.[4]
+We uploaded both ISOs to the `local-iso` storage through the Proxmox interface.
 
 </details>
 
@@ -59,7 +59,7 @@ We uploaded both ISOs to the `local-iso` storage through the Proxmox interface.[
 
 ### VM 1: DC-LAB01 (Domain Controller)
 
-We created the first VM for our Domain Controller with the following specifications:[4]
+We created the first VM for our Domain Controller with the following specifications:
 
 **General Configuration**:
 - VM ID: 4021
@@ -72,7 +72,7 @@ We created the first VM for our Domain Controller with the following specificati
 - SCSI Controller: VirtIO SCSI single
 - Qemu Agent: ☑
 
-> ⚠️ **Critical Note**: We initially tried using OVMF (UEFI) but encountered boot issues. Switching to **SeaBIOS** resolved all boot problems.[4]
+> ⚠️ **Critical Note**: We initially tried using OVMF (UEFI) but encountered boot issues. Switching to **SeaBIOS** resolved all boot problems.
 
 **Hardware**:
 - CPU: 2 cores (type: host)
@@ -82,7 +82,7 @@ We created the first VM for our Domain Controller with the following specificati
 
 ### VM 2: CLIENT-LAB01 (Client Workstation)
 
-Similar configuration to DC-LAB01:[4]
+Similar configuration to DC-LAB01:
 - VM ID: 4023
 - Name: CLIENT-LAB01
 - RAM: 4096 MB
@@ -97,11 +97,11 @@ Similar configuration to DC-LAB01:[4]
 
 ### Installing Windows Server 2025
 
-We started both VMs and launched the Windows Server 2025 installer.[4]
+We started both VMs and launched the Windows Server 2025 installer.
 
 ### Critical Issue: VirtIO Drivers
 
-**Problem**: During installation, the installer couldn't detect the 50GB disk because Windows doesn't include VirtIO SCSI drivers natively.[1][4]
+**Problem**: During installation, the installer couldn't detect the 50GB disk because Windows doesn't include VirtIO SCSI drivers natively.
 
 **Solution**: 
 1. Added the `virtio-win.iso` as a second CD/DVD drive in Proxmox
@@ -117,11 +117,11 @@ We selected:
 - Partitioning: Used entire 50GB unallocated space
 - Administrator password: `Password123!`
 
-Installation took approximately 15-20 minutes.[4]
+Installation took approximately 15-20 minutes.
 
 ### Post-Installation: Complete VirtIO Drivers
 
-After Windows installation, we installed the full VirtIO driver suite:[4]
+After Windows installation, we installed the full VirtIO driver suite:
 
 1. Opened File Explorer and navigated to the virtio-win CD
 2. Launched `virtio-win-gt-x64.msi`
@@ -156,16 +156,16 @@ Rename-Computer -NewName "DC-LAB01" -Restart
 
 #### Network Configuration - Critical Issue
 
-**Problem**: After installation, we had no Internet connectivity from DC-LAB01.[4]
+**Problem**: After installation, we had no Internet connectivity from DC-LAB01.
 
-**Cause**: We forgot to configure the **VLAN Tag 20** in Proxmox when creating the VM.[4]
+**Cause**: We forgot to configure the **VLAN Tag 20** in Proxmox when creating the VM.
 
 **Solution**:
 1. In Proxmox → VM 4021 → Hardware → Network Device → Edit
-2. Set **VLAN Tag: 20** ✅
+2. Set **VLAN Tag: 20**
 3. Restarted the VM
 
-After fixing the VLAN tag, we configured a static IP:[4]
+After fixing the VLAN tag, we configured a static IP:
 
 ```powershell
 # Configure static IP
@@ -199,7 +199,7 @@ Get-NetFirewallProfile | Select-Object Name, Enabled
 
 ### Installing Server Roles
 
-We installed all required roles using PowerShell:[1][4]
+We installed all required roles using PowerShell:
 
 ```powershell
 # Install Active Directory Domain Services
@@ -218,11 +218,11 @@ Install-WindowsFeature -Name FS-FileServer -IncludeManagementTools
 Get-WindowsFeature | Where-Object {$_.Installed -eq $true -and ($_.Name -like "*AD-Domain*" -or $_.Name -like "*DNS*" -or $_.Name -like "*DHCP*" -or $_.Name -like "*FS-File*")}
 ```
 
-Installation took about 2-5 minutes.[4]
+Installation took about 2-5 minutes.
 
 ### Promoting to Domain Controller
 
-We promoted the server as a Domain Controller with our chosen domain name:[1][4]
+We promoted the server as a Domain Controller with our chosen domain name:
 
 ```powershell
 Install-ADDSForest `
@@ -233,13 +233,13 @@ Install-ADDSForest `
   -Force
 ```
 
-Parameters used:[4]
+Parameters used:
 - **DomainName**: grp2_hyps1.lab (DNS domain name, using .lab TLD as instructed)
 - **DomainNetbiosName**: GRP2HYPS1 (NetBIOS name)
 - **InstallDns**: Automatic DNS installation and configuration
 - **SafeModeAdministratorPassword**: DSRM (Directory Services Restore Mode) password
 
-The promotion took 3-5 minutes and **automatically restarted** the server.[4]
+The promotion took 3-5 minutes and **automatically restarted** the server.
 
 ### Post-Promotion Login
 
@@ -247,7 +247,7 @@ After reboot, we logged in with:
 - Username: `GRP2HYPS1\Administrator`
 - Password: `Password123!`
 
-> ⚠️ The username now includes the NetBIOS domain name.[4]
+> ⚠️ The username now includes the NetBIOS domain name.
 
 ### Verifying Active Directory Installation
 
@@ -269,7 +269,7 @@ Get-ADDomainController | Select-Object Name, IPv4Address, IsGlobalCatalog
 ```
 
 **Expected results**:[1][4]
-- dcdiag: All tests "passed" ✅
+- dcdiag: All tests "passed"
 - FSMO: All 5 roles on DC-LAB01
 - Domain: grp2_hyps1.lab with NetBIOS GRP2HYPS1
 
@@ -280,7 +280,7 @@ Get-ADDomainController | Select-Object Name, IPv4Address, IsGlobalCatalog
 
 ### Configuring DHCP Server
 
-We configured the DHCP server according to lab requirements:[1][4]
+We configured the DHCP server according to lab requirements:
 
 ```powershell
 # Authorize DHCP server in Active Directory
@@ -305,7 +305,7 @@ Get-DhcpServerv4Scope
 Get-DhcpServerv4OptionValue -ScopeId 10.2.0.0
 ```
 
-**DHCP Configuration**:[4]
+**DHCP Configuration**:
 - Scope: 10.2.0.101 - 10.2.0.111
 - Gateway (Router): 10.2.0.254
 - DNS Server: 10.2.0.10 (DC itself)
@@ -318,7 +318,7 @@ Get-DhcpServerv4OptionValue -ScopeId 10.2.0.0
 
 ### Creating Organizational Units (OUs)
 
-Following the lab instructions, we created three OUs:[1][4]
+Following the lab instructions, we created three OUs:
 
 ```powershell
 # Create Users OU
@@ -336,7 +336,7 @@ Get-ADOrganizationalUnit -Filter * | Select-Object Name, DistinguishedName
 
 ### Creating Users
 
-We created a user account in our name as instructed:[1][4]
+We created a user account in our name as instructed:
 
 ```powershell
 # Create user
@@ -356,7 +356,7 @@ Get-ADUser -Identity "melmzn" | Select-Object Name, SamAccountName, UserPrincipa
 
 ### Creating Groups
 
-We created the "Students" security group as required:[1][4]
+We created the "Students" security group as required:
 
 ```powershell
 # Create Students group (Global Security Group)
@@ -380,18 +380,18 @@ Get-ADUser -Identity "melmzn" -Properties MemberOf | Select-Object Name, MemberO
 
 ### Client Network Configuration
 
-#### Critical Issue: VLAN Tag (Again!)
+#### Critical Issue: VLAN Tag (Again)
 
-**Problem**: When trying to join the domain, the domain join menu was grayed out and we couldn't connect to the DC.[4]
+**Problem**: When trying to join the domain, the domain join menu was grayed out and we couldn't connect to the DC.
 
-**Cause**: We forgot to configure the **VLAN Tag 20** on CLIENT-LAB01 as well.[4]
+**Cause**: We forgot to configure the **VLAN Tag 20** on CLIENT-LAB01 as well.
 
 **Solution**:
 1. Proxmox → VM 4023 → Hardware → Network Device → Edit
-2. Set **VLAN Tag: 20** ✅
+2. Set **VLAN Tag: 20**
 3. Restarted the VM
 
-> This was our second time making this mistake - lesson learned: **always verify VLAN configuration!**[4]
+> This was our second time making this mistake - lesson learned: **always verify VLAN configuration!**
 
 #### Renaming the Client
 
@@ -401,7 +401,7 @@ Rename-Computer -NewName "CLIENT-LAB01"
 
 #### DNS Configuration
 
-We configured the client to use DHCP but manually set the DNS to point to our DC:[1][4]
+We configured the client to use DHCP but manually set the DNS to point to our DC:
 
 ```powershell
 # Enable DHCP
@@ -417,7 +417,7 @@ Get-DnsClientServerAddress -InterfaceAlias "Ethernet"
 
 #### Connectivity Tests
 
-Before joining the domain, we verified connectivity:[4]
+Before joining the domain, we verified connectivity:
 
 ```powershell
 # Ping DC by IP
@@ -433,11 +433,11 @@ nslookup DC-LAB01.grp2_hyps1.lab
 Test-NetConnection -ComputerName 10.2.0.10 -Port 389
 ```
 
-All tests passed ✅[4]
+All tests passed
 
 ### Joining the Domain
 
-We joined the domain using PowerShell:[1][4]
+We joined the domain using PowerShell:
 
 ```powershell
 # Join domain (prompts for credentials and restarts)
@@ -450,11 +450,11 @@ User name: GRP2HYPS1\Administrator
 Password: Password123!
 ```
 
-The system automatically restarted after successful domain join.[4]
+The system automatically restarted after successful domain join.
 
 ### Testing Domain User Login
 
-After reboot, we tested logging in with our domain user:[1][4]
+After reboot, we tested logging in with our domain user:
 
 1. On login screen, clicked **Other user**
 2. Entered credentials:
@@ -462,7 +462,7 @@ After reboot, we tested logging in with our domain user:[1][4]
    User name: melmzn
    Password: Password123!
    ```
-3. **Login successful** ✅
+3. **Login successful**
 
 **Verification**:
 ```powershell
@@ -481,7 +481,7 @@ whoami /groups
 
 ### Moving Computer to Computers OU
 
-By default, computers are placed in the built-in "Computers" container (not an OU). We moved CLIENT-LAB01 to our custom OU:[1][4]
+By default, computers are placed in the built-in "Computers" container (not an OU). We moved CLIENT-LAB01 to our custom OU:
 
 On **DC-LAB01**, in Active Directory Users and Computers (ADUC):
 1. Navigate to **grp2_hyps1.lab** → **Computers** container
@@ -497,11 +497,11 @@ On **DC-LAB01**, in Active Directory Users and Computers (ADUC):
 
 ### Understanding GPOs
 
-Group Policy Objects (GPOs) allow centralized management of users and computers. We created three GPOs as required by the lab.[1][4]
+Group Policy Objects (GPOs) allow centralized management of users and computers. We created three GPOs as required by the lab.
 
 ### GPO 1: Password Complexity Policy
 
-We configured a password policy for the domain:[1][4]
+We configured a password policy for the domain:
 
 1. Opened **Group Policy Management** console
 2. Created new GPO named **"Password Policy"**
@@ -516,7 +516,7 @@ We configured a password policy for the domain:[1][4]
 
 ### GPO 2: NTP Configuration
 
-We configured time synchronization for all domain computers:[1][4]
+We configured time synchronization for all domain computers:
 
 1. Created new GPO named **"NTP Configuration"**
 2. Linked to domain
@@ -529,7 +529,7 @@ We configured time synchronization for all domain computers:[1][4]
 
 ### GPO 3: Allow RDP for Students
 
-We enabled Remote Desktop access for the Students group:[1][4]
+We enabled Remote Desktop access for the Students group:
 
 1. Created new GPO named **"Allow RDP for Students"**
 2. Linked to **OU=Computers**
@@ -569,11 +569,11 @@ Get-GPResultantSetOfPolicy -ReportType Html -Path C:\rsop.html
 
 ### Question 1: What does "FSMO" stand for and what is the concept?
 
-**FSMO** stands for **Flexible Single Master Operations**.[1][4]
+**FSMO** stands for **Flexible Single Master Operations**.
 
-In Active Directory, most operations use multi-master replication (any DC can make changes). However, certain critical operations must be performed by a single DC to prevent conflicts. These operations are handled by FSMO role holders.[4]
+In Active Directory, most operations use multi-master replication (any DC can make changes). However, certain critical operations must be performed by a single DC to prevent conflicts. These operations are handled by FSMO role holders.
 
-**The 5 FSMO roles are**:[4]
+**The 5 FSMO roles are**:
 
 **Forest-wide roles** (1 per forest):
 - **Schema Master**: Controls schema modifications
@@ -584,19 +584,19 @@ In Active Directory, most operations use multi-master replication (any DC can ma
 - **RID Master**: Allocates RID pools to DCs for creating security principals
 - **Infrastructure Master**: Maintains references between objects across domains
 
-In our lab, DC-LAB01 holds all 5 FSMO roles since it's the only DC.[4]
+In our lab, DC-LAB01 holds all 5 FSMO roles since it's the only DC.
 
 ### Question 2: What is a GPO and what is it for?
 
-**GPO (Group Policy Object)** is a collection of settings that define system behaviors and configurations for users and computers in an Active Directory domain.[1][4]
+**GPO (Group Policy Object)** is a collection of settings that define system behaviors and configurations for users and computers in an Active Directory domain.
 
-**Purpose**:[4]
+**Purpose**:
 - **Centralized management**: Configure settings for multiple computers/users from one location
 - **Security enforcement**: Enforce security policies (passwords, firewall, etc.)
 - **Standardization**: Ensure consistent configurations across the organization
 - **Automation**: Automatically apply settings without manual intervention
 
-GPOs can configure:[4]
+GPOs can configure:
 - Security settings (passwords, account lockout, user rights)
 - Software installation and updates
 - Scripts (startup, shutdown, logon, logoff)
@@ -606,12 +606,12 @@ GPOs can configure:[4]
 
 ### Question 3: Security Groups vs Distribution Groups, and Security Group Scopes
 
-**Security Group vs Distribution Group**:[1][4]
+**Security Group vs Distribution Group**:
 
-- **Security Group**: Used for assigning permissions to resources (files, folders, printers, etc.). Can also be used as an email distribution list.[4]
-- **Distribution Group**: Used ONLY for email distribution lists in Exchange. Cannot be used for permissions.[4]
+- **Security Group**: Used for assigning permissions to resources (files, folders, printers, etc.). Can also be used as an email distribution list.
+- **Distribution Group**: Used ONLY for email distribution lists in Exchange. Cannot be used for permissions.
 
-**Security Group Scopes**:[4]
+**Security Group Scopes**:
 
 1. **Domain Local** (DL):
    - Can contain: users, global groups, universal groups from any domain; domain local groups from same domain
@@ -628,7 +628,7 @@ GPOs can configure:[4]
    - Can be used: in any domain in the forest
    - Purpose: spanning multiple domains (stored in Global Catalog)
 
-**Best Practice: A-G-DL-P Strategy**:[4]
+**Best Practice: A-G-DL-P Strategy**:
 - **Accounts** → **Global groups** → **Domain Local groups** → **Permissions**
 - Example: User (melmzn) → Global group (Students) → Domain Local group (File_Share_RW) → Permission (Read/Write on shared folder)
 
@@ -639,53 +639,53 @@ GPOs can configure:[4]
 
 ### Issue 1: VLAN Tag Not Configured
 
-**Problem**: No network connectivity on both DC-LAB01 and CLIENT-LAB01 initially.[4]
+**Problem**: No network connectivity on both DC-LAB01 and CLIENT-LAB01 initially.
 
-**Cause**: Forgot to set VLAN Tag 20 in Proxmox network configuration.[4]
+**Cause**: Forgot to set VLAN Tag 20 in Proxmox network configuration.
 
-**Solution**: Edited network device in Proxmox Hardware settings and set VLAN Tag to 20, then restarted VMs.[4]
+**Solution**: Edited network device in Proxmox Hardware settings and set VLAN Tag to 20, then restarted VMs.
 
-**Lesson**: Always verify VLAN configuration during VM creation - this caught us twice![4]
+**Lesson**: Always verify VLAN configuration during VM creation - this caught us twice!
 
 ### Issue 2: VirtIO Disk Not Detected
 
-**Problem**: Windows installer couldn't see the 50GB disk during installation.[4]
+**Problem**: Windows installer couldn't see the 50GB disk during installation.
 
-**Cause**: Windows doesn't include VirtIO SCSI drivers natively.[1][4]
+**Cause**: Windows doesn't include VirtIO SCSI drivers natively.
 
-**Solution**: Mounted virtio-win.iso as second CD drive, loaded driver from `E:\vioscsi\2k25\amd64` during installation.[4]
+**Solution**: Mounted virtio-win.iso as second CD drive, loaded driver from `E:\vioscsi\2k25\amd64` during installation.
 
-**Lesson**: Always have virtio-win.iso ready when installing Windows on VirtIO hardware.[4]
+**Lesson**: Always have virtio-win.iso ready when installing Windows on VirtIO hardware.
 
 ### Issue 3: Boot Issues with UEFI
 
-**Problem**: VM failed to boot properly with OVMF (UEFI) firmware.[4]
+**Problem**: VM failed to boot properly with OVMF (UEFI) firmware.
 
-**Cause**: UEFI configuration can be complex and cause boot issues with Windows Server.[4]
+**Cause**: UEFI configuration can be complex and cause boot issues with Windows Server.
 
-**Solution**: Changed BIOS from OVMF to SeaBIOS in VM settings.[4]
+**Solution**: Changed BIOS from OVMF to SeaBIOS in VM settings.
 
-**Lesson**: For Windows VMs on Proxmox, SeaBIOS is often more reliable and simpler than UEFI.[4]
+**Lesson**: For Windows VMs on Proxmox, SeaBIOS is often more reliable and simpler than UEFI.
 
 ### Issue 4: Domain Join Menu Grayed Out
 
-**Problem**: Couldn't access domain join option on CLIENT-LAB01.[4]
+**Problem**: Couldn't access domain join option on CLIENT-LAB01.
 
-**Cause**: No network connectivity (VLAN Tag issue again) + DNS not pointing to DC.[4]
+**Cause**: No network connectivity (VLAN Tag issue again) + DNS not pointing to DC.
 
-**Solution**: Fixed VLAN Tag and configured DNS to point to 10.2.0.10.[4]
+**Solution**: Fixed VLAN Tag and configured DNS to point to 10.2.0.10.
 
-**Lesson**: DNS configuration is absolutely critical for domain operations. Always verify DNS before attempting domain join.[4]
+**Lesson**: DNS configuration is absolutely critical for domain operations. Always verify DNS before attempting domain join.
 
 ### Issue 5: Computer in Wrong Container
 
-**Problem**: CLIENT-LAB01 appeared in "Computers" container instead of "Computers" OU.[4]
+**Problem**: CLIENT-LAB01 appeared in "Computers" container instead of "Computers" OU.
 
-**Cause**: By default, domain-joined computers are placed in the built-in "Computers" container, not custom OUs.[1][4]
+**Cause**: By default, domain-joined computers are placed in the built-in "Computers" container, not custom OUs.
 
-**Solution**: Manually moved computer to OU=Computers using ADUC console.[4]
+**Solution**: Manually moved computer to OU=Computers using ADUC console.
 
-**Lesson**: Default computer location is a container, not an OU. Must manually move or use redircmp command to change default location.[4]
+**Lesson**: Default computer location is a container, not an OU. Must manually move or use redircmp command to change default location.
 
 </details>
 
@@ -776,8 +776,3 @@ grp2_hyps1.lab
 **Lab completed successfully!** 🎉
 
 </details>
-
-[1](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/collection_cb5193cd-6aea-4556-8649-131ccb7870f4/678b68a1-6772-41a3-b388-ee39adc334a7/Labo3-Active-Directory-English.pdf)
-[2](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/collection_cb5193cd-6aea-4556-8649-131ccb7870f4/212656b9-a443-4a05-b984-3de266c0ae79/templateLab2.txt)
-[3](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/collection_cb5193cd-6aea-4556-8649-131ccb7870f4/ab73bac0-7cff-4d30-9d9a-c86682b33ad7/templateLab1.txt)
-[4](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/collection_cb5193cd-6aea-4556-8649-131ccb7870f4/f5b2eb7c-beb5-4f03-b65c-68673c81de17/TP_Active_Directory_Complet.md)
