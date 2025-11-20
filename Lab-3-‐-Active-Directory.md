@@ -752,27 +752,4 @@ grp2_hyps1.lab
 **GPO 3: Allow RDP for Students** (Linked to OU=Computers)
 - Students → Remote Desktop Users
 
-### Configuration Checklist
-
-- [x] Storage configured (Directory storage for ISOs)
-- [x] Windows Server 2025 installed on both VMs
-- [x] VirtIO drivers installed
-- [x] DC-LAB01 promoted to Domain Controller
-- [x] Domain grp2_hyps1.lab created with NetBIOS GRP2HYPS1
-- [x] DNS service configured and functional
-- [x] DHCP service configured (10.2.0.101-111)
-- [x] OUs created (Users, Groups, Computers)
-- [x] User melmzn created in OU=Users
-- [x] Group Students created in OU=Groups
-- [x] melmzn added to Students group
-- [x] CLIENT-LAB01 joined to domain
-- [x] CLIENT-LAB01 moved to OU=Computers
-- [x] Domain user login tested successfully
-- [x] 3 GPOs created and linked
-- [x] GPOs applied and verified
-- [x] dcdiag tests all passed
-- [x] RDP access tested for Students group
-
-**Lab completed successfully!** 🎉
-
 </details>
