@@ -55,16 +55,6 @@ We needed two ISOs for this lab:
 
 ![10](https://github.com/NicoHoed/Admin-III/blob/main/doc/3-10.png)
 
-### VM 2: CLIENT-LAB01 (Client Workstation)
-
-Similar configuration to DC-LAB01:
-- VM ID: 4023
-- Name: CLIENT-LAB01
-- RAM: 4096 MB
-- CPU: 2 cores
-- Disk: 50 GB
-- Network: Bridge vmbr0, **VLAN Tag: 20**
-
 </details>
 
 <details>
@@ -72,25 +62,23 @@ Similar configuration to DC-LAB01:
 
 ### Installing Windows Server 2025
 
-We started both VMs and launched the Windows Server 2025 installer.
+We started the VM and launched the Windows Server 2025 installer.
 
-### Critical Issue: VirtIO Drivers
+![11](https://github.com/NicoHoed/Admin-III/blob/main/doc/3-11.png)
 
-**Problem**: During installation, the installer couldn't detect the 50GB disk because Windows doesn't include VirtIO SCSI drivers natively.
+![12](https://github.com/NicoHoed/Admin-III/blob/main/doc/3-12.png)
+
+### Drivers
+
+During installation, the installer couldn't detect the 50GB disk because Windows doesn't include drivers natively.
 
 **Solution**: 
-1. Added the `virtio-win.iso` as a second CD/DVD drive in Proxmox
-2. During Windows installation, clicked "Load driver"
-3. Browsed to `E:\vioscsi\2k25\amd64`
-4. Installed "Red Hat VirtIO SCSI controller" driver
-5. The 50GB disk became visible ✅
 
-### Installation Steps
+![13](https://github.com/NicoHoed/Admin-III/blob/main/doc/3-13.png)
 
-We selected:
-- Edition: **Windows Server 2025 Standard Evaluation (Desktop Experience)**
-- Partitioning: Used entire 50GB unallocated space
-- Administrator password: `Password123!`
+![14](https://github.com/NicoHoed/Admin-III/blob/main/doc/3-14.png)
+
+![15](https://github.com/NicoHoed/Admin-III/blob/main/doc/3-15.png)
 
 Installation took approximately 15-20 minutes.
 
