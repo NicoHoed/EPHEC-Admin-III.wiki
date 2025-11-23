@@ -164,8 +164,9 @@ Install-WindowsFeature -Name DHCP -IncludeManagementTools
 Install-WindowsFeature -Name FS-FileServer -IncludeManagementTools
 ```
 
-
 Installation took about 2-5 minutes.
+
+![alt](https://github.com/NicoHoed/Admin-III/blob/main/doc/Screenshot%202025-11-23%20at%2017.56.42.png)
 
 ### Promoting to Domain Controller
 
@@ -338,7 +339,7 @@ Get-ADUser -Identity "melmzn" -Properties MemberOf | Select-Object Name, MemberO
 2. Set **VLAN Tag: 20**
 3. Restarted the VM
 
-> This was our second time making this mistake - lesson learned: **always verify VLAN configuration!**
+> This was our second time making this mistake
 
 #### Renaming the Client
 
@@ -391,12 +392,6 @@ We joined the domain using PowerShell:
 Add-Computer -DomainName "grp2_hyps1.lab" -Credential (Get-Credential) -Restart
 ```
 
-Credentials entered:
-```
-User name: GRP2HYPS1\Administrator
-Password: Password123!
-```
-
 The system automatically restarted after successful domain join.
 
 ### Testing Domain User Login
@@ -404,11 +399,7 @@ The system automatically restarted after successful domain join.
 After reboot, we tested logging in with our domain user:
 
 1. On login screen, clicked **Other user**
-2. Entered credentials:
-   ```
-   User name: melmzn
-   Password: Password123!
-   ```
+2. Entered credentials
 3. **Login successful**
 
 **Verification**:
@@ -508,131 +499,6 @@ gpresult /h C:\gpo_report.html
 # Check specific GPO
 Get-GPResultantSetOfPolicy -ReportType Html -Path C:\rsop.html
 ```
-
-</details>
-
-<details>
-<summary><h2>Lab Questions and Answers</h2></summary>
-
-### Question 1: What does "FSMO" stand for and what is the concept?
-
-**FSMO** stands for **Flexible Single Master Operations**.
-
-In Active Directory, most operations use multi-master replication (any DC can make changes). However, certain critical operations must be performed by a single DC to prevent conflicts. These operations are handled by FSMO role holders.
-
-**The 5 FSMO roles are**:
-
-**Forest-wide roles** (1 per forest):
-- **Schema Master**: Controls schema modifications
-- **Domain Naming Master**: Controls adding/removing domains in the forest
-
-**Domain-wide roles** (1 per domain):
-- **PDC Emulator**: Primary time source, password changes, legacy authentication
-- **RID Master**: Allocates RID pools to DCs for creating security principals
-- **Infrastructure Master**: Maintains references between objects across domains
-
-In our lab, DC-LAB01 holds all 5 FSMO roles since it's the only DC.
-
-### Question 2: What is a GPO and what is it for?
-
-**GPO (Group Policy Object)** is a collection of settings that define system behaviors and configurations for users and computers in an Active Directory domain.
-
-**Purpose**:
-- **Centralized management**: Configure settings for multiple computers/users from one location
-- **Security enforcement**: Enforce security policies (passwords, firewall, etc.)
-- **Standardization**: Ensure consistent configurations across the organization
-- **Automation**: Automatically apply settings without manual intervention
-
-GPOs can configure:
-- Security settings (passwords, account lockout, user rights)
-- Software installation and updates
-- Scripts (startup, shutdown, logon, logoff)
-- Folder redirection
-- Registry settings
-- Administrative templates
-
-### Question 3: Security Groups vs Distribution Groups, and Security Group Scopes
-
-**Security Group vs Distribution Group**:
-
-- **Security Group**: Used for assigning permissions to resources (files, folders, printers, etc.). Can also be used as an email distribution list.
-- **Distribution Group**: Used ONLY for email distribution lists in Exchange. Cannot be used for permissions.
-
-**Security Group Scopes**:
-
-1. **Domain Local** (DL):
-   - Can contain: users, global groups, universal groups from any domain; domain local groups from same domain
-   - Can be used: only in the same domain where it's created
-   - Purpose: assigning permissions to resources
-
-2. **Global** (G):
-   - Can contain: users and global groups from the same domain only
-   - Can be used: in any domain in the forest
-   - Purpose: organizing users with similar needs
-
-3. **Universal** (U):
-   - Can contain: users, global groups, and universal groups from any domain
-   - Can be used: in any domain in the forest
-   - Purpose: spanning multiple domains (stored in Global Catalog)
-
-**Best Practice: A-G-DL-P Strategy**:
-- **Accounts** → **Global groups** → **Domain Local groups** → **Permissions**
-- Example: User (melmzn) → Global group (Students) → Domain Local group (File_Share_RW) → Permission (Read/Write on shared folder)
-
-</details>
-
-<details>
-<summary><h2>Issues Encountered and Solutions</h2></summary>
-
-### Issue 1: VLAN Tag Not Configured
-
-**Problem**: No network connectivity on both DC-LAB01 and CLIENT-LAB01 initially.
-
-**Cause**: Forgot to set VLAN Tag 20 in Proxmox network configuration.
-
-**Solution**: Edited network device in Proxmox Hardware settings and set VLAN Tag to 20, then restarted VMs.
-
-**Lesson**: Always verify VLAN configuration during VM creation - this caught us twice!
-
-### Issue 2: VirtIO Disk Not Detected
-
-**Problem**: Windows installer couldn't see the 50GB disk during installation.
-
-**Cause**: Windows doesn't include VirtIO SCSI drivers natively.
-
-**Solution**: Mounted virtio-win.iso as second CD drive, loaded driver from `E:\vioscsi\2k25\amd64` during installation.
-
-**Lesson**: Always have virtio-win.iso ready when installing Windows on VirtIO hardware.
-
-### Issue 3: Boot Issues with UEFI
-
-**Problem**: VM failed to boot properly with OVMF (UEFI) firmware.
-
-**Cause**: UEFI configuration can be complex and cause boot issues with Windows Server.
-
-**Solution**: Changed BIOS from OVMF to SeaBIOS in VM settings.
-
-**Lesson**: For Windows VMs on Proxmox, SeaBIOS is often more reliable and simpler than UEFI.
-
-### Issue 4: Domain Join Menu Grayed Out
-
-**Problem**: Couldn't access domain join option on CLIENT-LAB01.
-
-**Cause**: No network connectivity (VLAN Tag issue again) + DNS not pointing to DC.
-
-**Solution**: Fixed VLAN Tag and configured DNS to point to 10.2.0.10.
-
-**Lesson**: DNS configuration is absolutely critical for domain operations. Always verify DNS before attempting domain join.
-
-### Issue 5: Computer in Wrong Container
-
-**Problem**: CLIENT-LAB01 appeared in "Computers" container instead of "Computers" OU.
-
-**Cause**: By default, domain-joined computers are placed in the built-in "Computers" container, not custom OUs.
-
-**Solution**: Manually moved computer to OU=Computers using ADUC console.
-
-**Lesson**: Default computer location is a container, not an OU. Must manually move or use redircmp command to change default location.
 
 </details>
 
