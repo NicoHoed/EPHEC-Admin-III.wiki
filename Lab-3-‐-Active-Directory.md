@@ -43,20 +43,13 @@ We needed two ISOs for this lab:
 <details>
 <summary><h2>Virtual Machine Creation</h2></summary>
 
-### VM 1: DC-LAB01 (Domain Controller)
+![6](https://github.com/NicoHoed/Admin-III/blob/main/doc/3-6.png)
 
-We created the first VM for our Domain Controller with the following specifications:
+![7](https://github.com/NicoHoed/Admin-III/blob/main/doc/3-7.png)
 
-**General Configuration**:
-- VM ID: 4021
-- Name: DC-LAB01
-- Storage: stu02
+![8](https://github.com/NicoHoed/Admin-III/blob/main/doc/3-8.png)
 
-**System Settings**:
-- Machine: q35
-- BIOS: SeaBIOS (important!)
-- SCSI Controller: VirtIO SCSI single
-- Qemu Agent: ☑
+![9](https://github.com/NicoHoed/Admin-III/blob/main/doc/3-9.png)
 
 > ⚠️ **Critical Note**: We initially tried using OVMF (UEFI) but encountered boot issues. Switching to **SeaBIOS** resolved all boot problems.
 
