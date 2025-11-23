@@ -51,13 +51,9 @@ We needed two ISOs for this lab:
 
 ![9](https://github.com/NicoHoed/Admin-III/blob/main/doc/3-9.png)
 
-> ⚠️ **Critical Note**: We initially tried using OVMF (UEFI) but encountered boot issues. Switching to **SeaBIOS** resolved all boot problems.
+⚠️ **Critical Note**: We initially tried using OVMF (UEFI) but encountered boot issues. Switching resolved all boot problems :
 
-**Hardware**:
-- CPU: 2 cores (type: host)
-- RAM: 4096 MB
-- Disk: 50 GB (SCSI 0, on stu02 storage)
-- Network: Bridge vmbr0, **VLAN Tag: 20**, Model VirtIO
+![10](https://github.com/NicoHoed/Admin-III/blob/main/doc/3-10.png)
 
 ### VM 2: CLIENT-LAB01 (Client Workstation)
 
