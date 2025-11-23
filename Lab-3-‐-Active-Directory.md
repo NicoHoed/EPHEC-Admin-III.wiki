@@ -162,7 +162,7 @@ Install-WindowsFeature -Name DHCP -IncludeManagementTools
 
 # Install File Server
 Install-WindowsFeature -Name FS-FileServer -IncludeManagementTools
-
+```
 
 
 Installation took about 2-5 minutes.
