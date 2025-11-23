@@ -112,18 +112,9 @@ After hours of troubleshooting and exploring all the Windows menus, we realized 
 Rename-Computer -NewName "DC-LAB01" -Restart
 ```
 
-#### Network Configuration - Critical Issue
+#### Network Configuration
 
-**Problem**: After installation, we had no Internet connectivity from DC-LAB01.
-
-**Cause**: We forgot to configure the **VLAN Tag 20** in Proxmox when creating the VM.
-
-**Solution**:
-1. In Proxmox → VM 4021 → Hardware → Network Device → Edit
-2. Set **VLAN Tag: 20**
-3. Restarted the VM
-
-After fixing the VLAN tag, we configured a static IP:
+We configured a static IP:
 
 ```powershell
 # Configure static IP
@@ -172,9 +163,7 @@ Install-WindowsFeature -Name DHCP -IncludeManagementTools
 # Install File Server
 Install-WindowsFeature -Name FS-FileServer -IncludeManagementTools
 
-# Verify installation
-Get-WindowsFeature | Where-Object {$_.Installed -eq $true -and ($_.Name -like "*AD-Domain*" -or $_.Name -like "*DNS*" -or $_.Name -like "*DHCP*" -or $_.Name -like "*FS-File*")}
-```
+
 
 Installation took about 2-5 minutes.
 
