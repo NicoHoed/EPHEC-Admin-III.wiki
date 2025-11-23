@@ -19,38 +19,24 @@ Before starting the lab, we encountered a critical issue with our existing ZFS s
 
 **Problem**: The existing ZFS storage on local disks was consuming significant space and wasn't suitable for large ISOs.
 
-**Solution**: We decided to create a Directory storage instead of removing the ZFS pool (since we were using it for VMs from previous labs).
+![1](https://github.com/NicoHoed/Admin-III/blob/main/doc/3-1.png)
+
+![2](https://github.com/NicoHoed/Admin-III/blob/main/doc/3-2.png)
 
 ### Creating Directory Storage
 
 We created a new Directory storage at the hypervisor level (not Datacenter level, since we're in a cluster):
 
-```bash
-ssh root@hyps0201
-
-# Create directory for ISOs
-mkdir -p /mnt/isos
-chmod 755 /mnt/isos
-```
-
-Then in Proxmox interface:
-1. Navigate to **hyps0201** → **Storage** (not Datacenter)
-2. Click **Add** → **Directory**
-3. Configuration:
-   - ID: `local-iso`
-   - Directory: `/mnt/isos`
-   - Content: ☑ ISO image, ☑ Disk image
-   - Nodes: All
-   - Enable: ☑
-
-### Downloading Required ISOs
+![3](https://github.com/NicoHoed/Admin-III/blob/main/doc/3-3.png)
 
 We needed two ISOs for this lab:
 
-- Windows Server 2025 Standard Evaluation (provided by the school)
+- Windows Server 2025
 - VirtIO drivers for Windows (`virtio-win.iso`) from https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso
 
-We uploaded both ISOs to the `local-iso` storage through the Proxmox interface.
+![4](https://github.com/NicoHoed/Admin-III/blob/main/doc/3-4.png)
+
+![5](https://github.com/NicoHoed/Admin-III/blob/main/doc/3-5.png)
 
 </details>
 
