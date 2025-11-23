@@ -86,7 +86,7 @@ Installation took approximately 15-20 minutes.
 
 ### Post-Installation VirtIO Drivers
 
-After Windows installation, we had a long period of debugging wifi and driver bugs :
+After installing Windows, we spent a long time debugging Wi‑Fi and driver issues :
 
 ![17](https://github.com/NicoHoed/Admin-III/blob/main/doc/3-17.png)
 
@@ -94,7 +94,7 @@ After Windows installation, we had a long period of debugging wifi and driver bu
 
 ![19](https://github.com/NicoHoed/Admin-III/blob/main/doc/3-19.png)
 
-After hours of debugging and going through all windows menus, we found out that we forgot to specify vlan 20 :
+After hours of troubleshooting and exploring all the Windows menus, we realized that we had forgotten to specify VLAN 20 there :
 
 ![20](https://github.com/NicoHoed/Admin-III/blob/main/doc/3-20.png)
 
