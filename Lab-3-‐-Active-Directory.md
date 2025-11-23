@@ -82,26 +82,21 @@ During installation, the installer couldn't detect the 50GB disk because Windows
 
 Installation took approximately 15-20 minutes.
 
-### Post-Installation: Complete VirtIO Drivers
+![16](https://github.com/NicoHoed/Admin-III/blob/main/doc/3-16.png)
 
-After Windows installation, we installed the full VirtIO driver suite:
+### Post-Installation VirtIO Drivers
 
-1. Opened File Explorer and navigated to the virtio-win CD
-2. Launched `virtio-win-gt-x64.msi`
-3. Completed full installation (network, storage, balloon, QEMU Guest Agent)
-4. Restarted the VM
+After Windows installation, we had a long period of debugging wifi and driver bugs :
 
-**Verification**:
-```powershell
-# Check VirtIO drivers
-Get-WmiObject Win32_PnPSignedDriver | Where-Object {$_.DeviceName -like "*VirtIO*"} | Select-Object DeviceName, DriverVersion
+![17](https://github.com/NicoHoed/Admin-III/blob/main/doc/3-17.png)
 
-# Check network adapter
-Get-NetAdapter | Select-Object Name, InterfaceDescription, Status
+![18](https://github.com/NicoHoed/Admin-III/blob/main/doc/3-18.png)
 
-# Check QEMU Guest Agent
-Get-Service -Name "QEMU-GA"
-```
+![19](https://github.com/NicoHoed/Admin-III/blob/main/doc/3-19.png)
+
+After hours of debugging and going through all windows menus, we found out that we forgot to specify vlan 20 :
+
+![20](https://github.com/NicoHoed/Admin-III/blob/main/doc/3-20.png)
 
 </details>
 
