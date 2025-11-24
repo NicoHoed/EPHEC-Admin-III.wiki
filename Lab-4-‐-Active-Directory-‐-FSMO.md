@@ -19,6 +19,7 @@ Our main goals for this session were to:
 <summary><h2>Initial Setup & FSMO Roles</h2></summary>
 
 We started by configuring our two Domain Controllers for the `grp2_hyps1.lab` domain:
+<img width="1919" height="869" alt="Capture d&#39;écran 2025-11-22 092552" src="https://github.com/user-attachments/assets/9ac63588-f954-4ae0-a5f3-a5e0696ef79b" />
 
 * **Primary DC:** `DC-LAB01` (10.2.0.10)
 * **Secondary DC:** `dcss0202` (10.2.0.11)
@@ -281,9 +282,13 @@ Through this lab, we noted several key takeaways for real-world administration:
 
 **The Challenge**
 When we started the promotion wizard to turn `dcss0202` into a domain controller, the validation process kept failing. The wizard claimed it couldn't contact the domain or authorize the operation.
+<img width="944" height="584" alt="Capture d&#39;écran 2025-11-22 104000" src="https://github.com/user-attachments/assets/477f0d37-cfec-471e-a3d0-1916956775b4" />
 
 **The Fix**
 We realized that by default, the wizard was trying to authenticate using the **local** administrator account (`DCSS0202\Administrator`), which obviously has no rights on the `grp2_hyps1.lab` domain.
+
+<img width="900" height="643" alt="Capture d&#39;écran 2025-11-22 104554" src="https://github.com/user-attachments/assets/a0af1a7e-fb3c-4b5b-8697-8ccb8c22245d" />
+
 We fixed this by explicitly providing the credentials in UPN format: `Administrator@grp2_hyps1.lab`. Once we used the domain account, the promotion proceeded immediately, and replication with `DC-LAB01` was established.
 
 ---
