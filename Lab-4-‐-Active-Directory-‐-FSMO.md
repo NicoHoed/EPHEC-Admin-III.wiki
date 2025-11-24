@@ -103,13 +103,13 @@ In our lab setup, `DC-LAB01.grp2_hyps1.lab` initially held this role for the `gr
 We followed a step-by-step process to verify the resilience of the RID mechanism:
 
 1.  First, we connected to `DC-LAB01` and verified the role distribution using the command `netdom query fsmo`. This confirmed that **DC-LAB01** was indeed the **RID Master**.
-    *(ps: screen de netdom query fsmo a rajouter ici)*
+   <img width="1905" height="884" alt="image" src="https://github.com/user-attachments/assets/06393386-b200-4f1b-87e2-45aa5aeb1967" />
 
 2.  While `DC-LAB01` was still **online**, we switched to `dcss0202` and created several test user accounts in the "Active Directory Users and Computers" console. This step allowed us to verify that `dcss0202` was correctly consuming RIDs from its local pool, which had been pre-allocated by the master.
-    *(ps: screen de creation utilisateur ADUC avant crash a rajouter ici)*
+  <img width="1879" height="907" alt="image" src="https://github.com/user-attachments/assets/551287ad-3b93-4faf-80ff-1c6d64122b30" />
 
 3.  We then proceeded to the failure simulation by **shutting down `DC-LAB01`** via the Proxmox interface. This left `dcss0202` as the only operational domain controller.
-    *(ps: screen de proxmox avec DC-LAB01 éteint a rajouter ici)*
+<img width="1888" height="909" alt="image" src="https://github.com/user-attachments/assets/1fe72489-efec-4bf1-95f1-f7f2c7f1658f" />
 
 4.  Finally, from the now isolated `dcss0202`, we attempted to create a new batch of users (about 10 accounts) to see if the absence of the master would block the creation process.
 
@@ -120,7 +120,7 @@ We observed that immediately after shutting down `DC-LAB01`, creating new users 
 However, we understand that this autonomy is temporary. If we had continued creating objects on a massive scale (for example, using a script to create hundreds of users), the local RID pool would eventually empty. At that specific moment, `dcss0202` would try to contact the RID Master to request a **new block**. Since `DC-LAB01` is offline, this request would fail.
 
 If that point were reached, any attempt to create a user or group would result in an error message indicating a RID allocation problem. In our small lab environment, we didn't reach the end of the pool, but this behavior illustrates exactly what would happen in production during a prolonged outage.
-*(ps: screen de message erreur RID épuisé a rajouter ici - optionnel)*
+
 
 ### Analysis
 
@@ -144,12 +144,12 @@ In our infrastructure, `DC-LAB01.grp2_hyps1.lab` held this role initially, ensur
 To understand the impact of losing the PDC, we conducted a "Before vs. After" test sequence:
 
 1.  **Verification:** We first confirmed that `DC-LAB01` was holding the PDC Emulator role using the command `netdom query fsmo`.
-    *(ps: screen de netdom query fsmo montrant le PDC sur DC-LAB01 a rajouter ici)*
+   <img width="1905" height="884" alt="image" src="https://github.com/user-attachments/assets/06393386-b200-4f1b-87e2-45aa5aeb1967" />
 
 2.  **Baseline Test (Online):** While `DC-LAB01` was running, we changed the password of a test user from a client machine joined to the domain. We immediately verified the login with this new user on a different session. Everything worked instantly because the PDC updated the credentials right away.
 
 3.  **Simulation:** We then **shut down `DC-LAB01`** via Proxmox, leaving `dcss0202` as the only available DC.
-    *(ps: screen de Proxmox avec DC-LAB01 arrêté a rajouter ici)*
+    <img width="1888" height="909" alt="image" src="https://github.com/user-attachments/assets/c2e92041-fb06-4ec5-bb63-3dd984c60d1a" />
 
 4.  **Degraded Mode Test (Offline):** With the master offline, we repeated the operations:
     * We changed the password for the same user again from the client.
