@@ -49,7 +49,7 @@ The **Schema Master** is the gatekeeper of the Active Directory structure. Since
 **Observations**
 The system immediately blocked the operation. We received an error message stating that "this controller is not the schema master," confirming that `dcss0202` could not authorize the change on its own.
 
-*(Add the error message screenshot here in the documentation)*
+
 
 **Analysis**
 This experiment confirms that the Schema Master role is strictly enforced. Without it, the AD structure is "frozen"—no new classes or attributes can be added. However, this did not impact standard network operations for existing users.
