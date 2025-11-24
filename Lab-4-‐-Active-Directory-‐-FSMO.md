@@ -305,7 +305,7 @@ We realized that by default, the wizard was trying to authenticate using the **l
 
 We fixed this by explicitly providing the credentials in UPN format: `Administrator@grp2_hyps1.lab`. Once we used the domain account, the promotion proceeded immediately, and replication with `DC-LAB01` was established.
 
----
+
 
 ### Issue 2 – Accessing Active Directory Schema (ADSI Edit / MMC)
 
@@ -319,7 +319,7 @@ We learned that these tools are hidden or context-specific by default.
 * **For ADSI Edit:** We were connected to the "Default naming context". We had to right-click and explicitly connect to the **Schema** naming context to see the attributes.
 * **For MMC:** The Schema snap-in is not registered by default. We had to open a command prompt and run `regsvr32 schmmgmt.dll`. Only after this command could we add the snap-in to our console and view the role.
 
----
+
 
 ### Issue 3 – Understanding the Real Impact of Certain Roles
 
@@ -332,7 +332,7 @@ We realized this lack of impact was actually **logical** given our topology.
 * The **Domain Naming Master** is only needed when adding/removing domains. Since we weren't doing that, daily operations were unaffected.
 We updated our documentation to clarify that "no visible error" was the *expected result* for a single-domain lab.
 
----
+
 
 ### Issue 4 – Visualization and Validation of FSMO Transfers
 
@@ -343,7 +343,7 @@ After using the GUI to transfer roles to `dcss0202`, we almost made the mistake 
 To avoid confusion caused by the roles being split across different consoles, we adopted a strict verification rule: **always use the command line**.
 By running `netdom query fsmo` after the transfer, we clearly saw that while the 3 domain roles had moved, the 2 forest roles (Schema, Domain Naming) remained on `DC-LAB01`. This command gave us the single source of truth.
 
----
+
 
 ### Lessons Learned
 
