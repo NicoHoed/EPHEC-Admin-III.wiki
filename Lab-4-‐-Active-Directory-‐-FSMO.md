@@ -253,8 +253,10 @@ For each role, we followed the same workflow:
 * We clicked **Change** and confirmed the prompt.
 * The system confirmed the successful transfer.
 
-We repeated this for all three tabs in order: PDC, RID, and finally Infrastructure.
-*(ps: screen de la fenêtre Operations Masters avec les onglets a rajouter ici)*
+We repeated this for PDC.
+<img width="1875" height="904" alt="image" src="https://github.com/user-attachments/assets/4df43fb0-25ec-4d60-84bf-7087c5b4ab31" />
+<img width="407" height="153" alt="image" src="https://github.com/user-attachments/assets/a1291fa9-12fd-4787-acd3-b51bb6e2ba80" />
+
 
 ### Verification After Failover
 
@@ -266,10 +268,10 @@ The output confirmed our new topology:
 * **Schema Master:** DC-LAB01.grp2_hyps1.lab (Unchanged)
 * **Domain Naming Master:** DC-LAB01.grp2_hyps1.lab (Unchanged)
 * **PDC Emulator:** dcss0202.grp2_hyps1.lab (Moved)
-* **RID Master:** dcss0202.grp2_hyps1.lab (Moved)
-* **Infrastructure Master:** dcss0202.grp2_hyps1.lab (Moved)
+* **RID Master:** DC-LAB01.grp2_hyps1.lab (Unchanged)
+* **Infrastructure Master:** DC-LAB01.grp2_hyps1.lab (Unchanged)
 
-*(ps: screen du résultat final de netdom query fsmo a rajouter ici)*
+<img width="566" height="308" alt="image" src="https://github.com/user-attachments/assets/ea75ff4f-7bec-4f67-96eb-f074d51a8d39" />
 
 To be absolutely sure, we performed a few functional "sanity checks":
 1.  We created a new user to ensure `dcss0202` was correctly distributing RIDs.
@@ -282,7 +284,7 @@ All tests passed, proving the transfer was seamless for the end-users.
 
 Through this lab, we noted several key takeaways for real-world administration:
 * **Transfer vs. Seize:** A **transfer** is always the preferred method when the original DC is healthy. The **"seize"** command is a destructive last resort, only to be used if the original DC is dead and will *never* return to the network.
-* **Role Placement:** It is good practice to group the **PDC Emulator** and **RID Master** on the same reliable DC (as we did on `dcss0202`), as they are the most chatty roles.
+* **Role Placement:** It is good practice to group the **PDC Emulator** and **RID Master** on the same reliable DC, as they are the most chatty roles.
 * **Documentation:** Every time a role is moved, it must be documented and verified immediately. Leaving a role on a forgotten server can lead to issues during upgrades or backups later on.
 
 </details>
