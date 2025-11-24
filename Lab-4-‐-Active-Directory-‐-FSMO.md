@@ -25,6 +25,7 @@ We started by configuring our two Domain Controllers for the `grp2_hyps1.lab` do
 * **Secondary DC:** `dcss0202` (10.2.0.11)
 
 To establish a baseline before our failure simulations, we checked the current role holders using the command `netdom query fsmo`. As expected for a fresh installation, **DC-LAB01** held all five roles initially:
+<img width="1905" height="884" alt="image" src="https://github.com/user-attachments/assets/6cc5c84e-98ec-4502-adb1-72bcb558008b" />
 
 * Schema Master
 * Domain Naming Master
@@ -193,7 +194,7 @@ In our specific laboratory environment, `grp2_hyps1.lab` is the **only domain** 
 We followed a standard testing procedure to verify this hypothesis:
 
 1.  **Verification:** We started by checking the FSMO role distribution on `DC-LAB01` using `netdom query fsmo`, confirming it was indeed the Infrastructure Master.
-    *(ps: screen de netdom query fsmo montrant le role Infrastructure sur DC-LAB01 a rajouter ici)*
+<img width="1905" height="884" alt="image" src="https://github.com/user-attachments/assets/06393386-b200-4f1b-87e2-45aa5aeb1967" />
 
 2.  **Baseline Operations:** We set up some basic operations: adding test users to security groups and verifying permissions on `dcss0202` while the environment was healthy.
 <img width="1884" height="905" alt="image" src="https://github.com/user-attachments/assets/877ab2bc-01fb-468f-9617-cabef85bc651" />
