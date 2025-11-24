@@ -197,6 +197,7 @@ We followed a standard testing procedure to verify this hypothesis:
 
 2.  **Baseline Operations:** We set up some basic operations: adding test users to security groups and verifying permissions on `dcss0202` while the environment was healthy.
 <img width="1884" height="905" alt="image" src="https://github.com/user-attachments/assets/877ab2bc-01fb-468f-9617-cabef85bc651" />
+<img width="1885" height="905" alt="image" src="https://github.com/user-attachments/assets/b308e0c2-0e42-43ea-b3b6-cccfe90e2beb" />
 
 
 3.  **Simulation:** We then **shut down `DC-LAB01`** via the Proxmox interface, effectively killing the Infrastructure Master role.
@@ -205,7 +206,7 @@ We followed a standard testing procedure to verify this hypothesis:
 4.  **Testing in Isolation:** With only `dcss0202` online, we reproduced the same operations:
     * We added and removed users from various groups.
     * We checked the member lists and Access Control Lists (ACLs) to see if any "raw" SIDs or inconsistencies appeared.
-    *(ps: screen de la console ADUC sur dcss0202 montrant que la gestion reste fonctionnelle a rajouter ici)*
+    
 
 ### Observations
 
