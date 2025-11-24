@@ -44,6 +44,9 @@ The **Schema Master** is the gatekeeper of the Active Directory structure. Since
 
 **Our Test**
 1. We simulated a failure by shutting down the primary DC (`DC-LAB01`) in Proxmox.
+<img width="1919" height="1045" alt="image" src="https://github.com/user-attachments/assets/01aea68f-0858-422b-8da6-fc9e1e057c4d" />
+
+
 2. We logged into the secondary DC (`dcss0202`) with the `Administrator@grp2_hyps1.lab` account.
 3. We opened **ADSI Edit** and attempted to create a new attribute in the Schema partition.
 
@@ -67,7 +70,10 @@ The **Domain Naming Master** is responsible for maintaining the uniqueness of do
 We performed a comparative test on the secondary controller, `dcss0202`:
 1. **Baseline:** While `DC-LAB01` was online, we launched the "Active Directory Domains and Trusts" console and started the wizard to create a new child domain. The wizard successfully contacted the master to verify name uniqueness.
 2. **Simulation:** We then shut down `DC-LAB01` via Proxmox to simulate a total failure of the role holder.
+<img width="1919" height="1045" alt="image" src="https://github.com/user-attachments/assets/0d2c452f-58e4-47ed-a4a4-6d0f2a7c9292" />
+
 3. **Test:** We re-attempted the exact same domain creation procedure from `dcss0202`.
+<img width="1898" height="904" alt="image" src="https://github.com/user-attachments/assets/f629284c-a266-4c04-842d-40fcd3ffc2b8" />
 
 **Observations**
 The wizard failed almost immediately during the second attempt. It displayed an error message indicating that the Domain Naming Master could not be contacted.
