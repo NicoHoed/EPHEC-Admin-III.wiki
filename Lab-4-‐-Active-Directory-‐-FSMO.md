@@ -77,6 +77,8 @@ We performed a comparative test on the secondary controller, `dcss0202`:
 
 **Observations**
 The wizard failed almost immediately during the second attempt. It displayed an error message indicating that the Domain Naming Master could not be contacted.
+<img width="1884" height="910" alt="image" src="https://github.com/user-attachments/assets/8397d024-31f3-448b-be55-f4c3a3fcb4f4" />
+
 However, we noted that operations within the existing `grp2_hyps1.lab` domain (like browsing users or computers) continued to function without issues.
 
 **Analysis**
@@ -194,9 +196,11 @@ We followed a standard testing procedure to verify this hypothesis:
     *(ps: screen de netdom query fsmo montrant le role Infrastructure sur DC-LAB01 a rajouter ici)*
 
 2.  **Baseline Operations:** We set up some basic operations: adding test users to security groups and verifying permissions on `dcss0202` while the environment was healthy.
+<img width="1884" height="905" alt="image" src="https://github.com/user-attachments/assets/877ab2bc-01fb-468f-9617-cabef85bc651" />
+
 
 3.  **Simulation:** We then **shut down `DC-LAB01`** via the Proxmox interface, effectively killing the Infrastructure Master role.
-    *(ps: screen de Proxmox avec DC-LAB01 éteint a rajouter ici)*
+    <img width="1919" height="1045" alt="image" src="https://github.com/user-attachments/assets/01aea68f-0858-422b-8da6-fc9e1e057c4d" />
 
 4.  **Testing in Isolation:** With only `dcss0202` online, we reproduced the same operations:
     * We added and removed users from various groups.
