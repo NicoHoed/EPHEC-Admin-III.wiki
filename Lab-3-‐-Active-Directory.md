@@ -288,9 +288,9 @@ We created a user account in our name as instructed:
 
 ```powershell
 # Create user
-New-ADUser -Name "Melmzn Markus" `
+New-ADUser -Name "Melmzn" `
   -GivenName "Melmzn" `
-  -Surname "Markus" `
+  -Surname "MOHAMED" `
   -SamAccountName "melmzn" `
   -UserPrincipalName "melmzn@grp2_hyps1.lab" `
   -Path "OU=Users,DC=grp2_hyps1,DC=lab" `
@@ -540,7 +540,7 @@ Get-GPResultantSetOfPolicy -ReportType Html -Path C:\rsop.html
 ```
 grp2_hyps1.lab
 ├─ OU=Users
-│   └─ melmzn (Melmzn Markus)
+│   └─ melmzn (Melmzn MOHAMED)
 │
 ├─ OU=Groups
 │   └─ Students (Global Security Group)
