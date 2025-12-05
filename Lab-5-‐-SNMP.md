@@ -30,7 +30,7 @@ Our infrastructure has been extended with a monitoring server (librenms-srv) hos
 
 We created a new Debian 13 VM named `librenms-srv` on our Proxmox cluster.
 
-*ps : met la photo de la fenêtre "Create: Virtual Machine" onglet General avec VM ID 104 (image 16)*
+<img width="1305" height="846" alt="Capture d&#39;écran 2025-12-04 121526" src="https://github.com/user-attachments/assets/130f1082-0247-4d4d-8b72-6130540d4125" />
 
 | Parameter | Value |
 |-----------|-------|
@@ -43,13 +43,10 @@ We created a new Debian 13 VM named `librenms-srv` on our Proxmox cluster.
 | IP | 10.2.0.55/24 |
 | Gateway | 10.2.0.254 |
 
-*ps : met la photo de la confirmation de création VM avec les specs (image 15)*
-
-*ps : met la photo de l'interface Proxmox avec l'ISO Debian 13 (image 14)*
-
 ### B. Debian 13 Installation
 
-*ps : met la photo de l'installation Debian hostname/users (image 12)*
+
+<img width="1048" height="673" alt="Capture d&#39;écran 2025-12-04 123129" src="https://github.com/user-attachments/assets/cdaed263-3a07-4066-b6d7-e0062bf3899e" />
 
 ### C. Docker and LibreNMS Installation
 
@@ -60,7 +57,7 @@ mkdir -p /opt/librenms-docker
 cd /opt/librenms-docker
 ```
 
-*ps : met la photo du fichier docker-compose.yml dans le terminal (image 13)*
+<img width="713" height="765" alt="Capture d&#39;écran 2025-12-04 145636" src="https://github.com/user-attachments/assets/fc0f0b59-af4c-4c4e-b617-3eddcb668e93" />
 
 Configuration in `.env`:
 ```
@@ -68,6 +65,8 @@ TZ=Europe/Brussels
 DB_PASSWORD=librenms
 LIBRENMS_SNMP_COMMUNITY=public
 ```
+
+
 
 Launch:
 ```bash
@@ -78,9 +77,9 @@ docker-compose up -d
 
 After starting the containers, we accessed the web interface to create the admin account:
 
-*ps : met la photo de la page "Create Admin User" de LibreNMS (partie haute image 11)*
+<img width="1343" height="577" alt="Capture d&#39;écran 2025-12-04 150616" src="https://github.com/user-attachments/assets/6df66864-d467-42c6-8ffc-d7895e705d90" />
 
-*ps : met la photo du dashboard LibreNMS (image 10)*
+<img width="1339" height="719" alt="Capture d&#39;écran 2025-12-04 151831" src="https://github.com/user-attachments/assets/b94bf372-792d-455f-a4bb-8354e6035aaf" />
 
 </details>
 
@@ -91,7 +90,8 @@ After starting the containers, we accessed the web interface to create the admin
 
 On each Proxmox hypervisor (hyps0201 and hyps0202), we installed and configured the SNMP agent:
 
-*ps : met la photo du terminal SSH avec les commandes SNMP (partie basse image 11)*
+<img width="968" height="428" alt="Capture d&#39;écran 2025-12-05 013531" src="https://github.com/user-attachments/assets/4085af68-4e25-4720-9eb2-38176f0f3bdd" />
+
 ```bash
 # Installation
 apt install -y snmpd
@@ -113,13 +113,15 @@ systemctl enable snmpd
 
 From the LibreNMS web interface, we added our two hypervisors via **Devices > Add Device**:
 
-*ps : met la photo de la page "Add Device" avec IP 172.31.80.2, SNMPv2c, community public (image 8)*
+<img width="1278" height="748" alt="Capture d&#39;écran 2025-12-04 152703" src="https://github.com/user-attachments/assets/4eecce06-c2e6-4002-a940-952549de8fd9" />
+
 
 ### C. Verification
 
 Both servers appear with status **UP**:
 
-*ps : met la photo de la liste des devices LibreNMS avec hyps0201 et hyps0202 (image 6)*
+<img width="1320" height="458" alt="Capture d&#39;écran 2025-12-04 153122" src="https://github.com/user-attachments/assets/e3ed090f-22dc-45c5-bb58-0ecc1f8ea04a" />
+
 
 | Device | IP | OS | Metrics | Uptime |
 |--------|-----|-----|---------|--------|
@@ -161,11 +163,13 @@ An **SNMP Trap** is an asynchronous notification sent by the agent to the manage
 
 **Capture 1: SNMP traffic between LibreNMS and Proxmox**
 
-*ps : met la photo Wireshark montrant la liste des paquets SNMP get-response/getBulkRequest (image 3)*
+<img width="1236" height="649" alt="Capture d&#39;écran 2025-12-04 160124" src="https://github.com/user-attachments/assets/e9195e80-b8c9-406d-8993-fedf8e971d94" />
+
 
 **Capture 2: SNMP packet detail**
 
-*ps : met la photo du détail Wireshark avec community "public" visible en clair et les OIDs (image 1)*
+<img width="939" height="738" alt="Capture d&#39;écran 2025-12-04 160230" src="https://github.com/user-attachments/assets/eed39200-be72-435e-b1dd-01cd05f77558" />
+
 
 > We can see that SNMPv2c transmits the community string `"public"` **in clear text**, which represents a security risk.
 
