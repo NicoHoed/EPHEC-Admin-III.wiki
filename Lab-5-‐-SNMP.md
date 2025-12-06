@@ -30,7 +30,7 @@ Our infrastructure has been extended with a monitoring server (librenms-srv) hos
 
 We created a new Debian 13 VM named `librenms-srv` on our Proxmox cluster.
 
-<img width="1305" height="846" alt="Capture d&#39;écran 2025-12-04 121526" src="https://github.com/user-attachments/assets/130f1082-0247-4d4d-8b72-6130540d4125" />
+<img alt="Capture d&#39;écran 2025-12-04 121526" src="https://github.com/user-attachments/assets/130f1082-0247-4d4d-8b72-6130540d4125" />
 
 | Parameter | Value |
 |-----------|-------|
@@ -46,7 +46,7 @@ We created a new Debian 13 VM named `librenms-srv` on our Proxmox cluster.
 ### B. Debian 13 Installation
 
 
-<img width="1048" height="673" alt="Capture d&#39;écran 2025-12-04 123129" src="https://github.com/user-attachments/assets/cdaed263-3a07-4066-b6d7-e0062bf3899e" />
+<img alt="Capture d&#39;écran 2025-12-04 123129" src="https://github.com/user-attachments/assets/cdaed263-3a07-4066-b6d7-e0062bf3899e" />
 
 ### C. Docker and LibreNMS Installation
 
@@ -57,7 +57,7 @@ mkdir -p /opt/librenms-docker
 cd /opt/librenms-docker
 ```
 
-<img width="713" height="765" alt="Capture d&#39;écran 2025-12-04 145636" src="https://github.com/user-attachments/assets/fc0f0b59-af4c-4c4e-b617-3eddcb668e93" />
+<img alt="Capture d&#39;écran 2025-12-04 145636" src="https://github.com/user-attachments/assets/fc0f0b59-af4c-4c4e-b617-3eddcb668e93" />
 
 Configuration in `.env`:
 ```
@@ -77,9 +77,9 @@ docker-compose up -d
 
 After starting the containers, we accessed the web interface to create the admin account:
 
-<img width="1343" height="577" alt="Capture d&#39;écran 2025-12-04 150616" src="https://github.com/user-attachments/assets/6df66864-d467-42c6-8ffc-d7895e705d90" />
+<img alt="Capture d&#39;écran 2025-12-04 150616" src="https://github.com/user-attachments/assets/6df66864-d467-42c6-8ffc-d7895e705d90" />
 
-<img width="1339" height="719" alt="Capture d&#39;écran 2025-12-04 151831" src="https://github.com/user-attachments/assets/b94bf372-792d-455f-a4bb-8354e6035aaf" />
+<img alt="Capture d&#39;écran 2025-12-04 151831" src="https://github.com/user-attachments/assets/b94bf372-792d-455f-a4bb-8354e6035aaf" />
 
 </details>
 
@@ -90,7 +90,7 @@ After starting the containers, we accessed the web interface to create the admin
 
 On each Proxmox hypervisor (hyps0201 and hyps0202), we installed and configured the SNMP agent:
 
-<img width="968" height="428" alt="Capture d&#39;écran 2025-12-05 013531" src="https://github.com/user-attachments/assets/4085af68-4e25-4720-9eb2-38176f0f3bdd" />
+<img alt="Capture d&#39;écran 2025-12-05 013531" src="https://github.com/user-attachments/assets/4085af68-4e25-4720-9eb2-38176f0f3bdd" />
 
 ```bash
 # Installation
@@ -113,7 +113,7 @@ systemctl enable snmpd
 
 From the LibreNMS web interface, we added our two hypervisors via **Devices > Add Device**:
 
-<img width="1278" height="748" alt="Capture d&#39;écran 2025-12-04 152703" src="https://github.com/user-attachments/assets/4eecce06-c2e6-4002-a940-952549de8fd9" />
+<img alt="Capture d&#39;écran 2025-12-04 152703" src="https://github.com/user-attachments/assets/4eecce06-c2e6-4002-a940-952549de8fd9" />
 
 
 ### C. Verification
@@ -163,12 +163,12 @@ An **SNMP Trap** is an asynchronous notification sent by the agent to the manage
 
 **Capture 1: SNMP traffic between LibreNMS and Proxmox**
 
-<img width="1236" height="649" alt="Capture d&#39;écran 2025-12-04 160124" src="https://github.com/user-attachments/assets/e9195e80-b8c9-406d-8993-fedf8e971d94" />
+<img alt="Capture d&#39;écran 2025-12-04 160124" src="https://github.com/user-attachments/assets/e9195e80-b8c9-406d-8993-fedf8e971d94" />
 
 
 **Capture 2: SNMP packet detail**
 
-<img width="939" height="738" alt="Capture d&#39;écran 2025-12-04 160230" src="https://github.com/user-attachments/assets/eed39200-be72-435e-b1dd-01cd05f77558" />
+<img alt="Capture d&#39;écran 2025-12-04 160230" src="https://github.com/user-attachments/assets/eed39200-be72-435e-b1dd-01cd05f77558" />
 
 
 > We can see that SNMPv2c transmits the community string `"public"` **in clear text**, which represents a security risk.
