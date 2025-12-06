@@ -19,7 +19,7 @@ Our main goals for this session were to:
 <summary><h2>Initial Setup & FSMO Roles</h2></summary>
 
 We started by configuring our two Domain Controllers for the `grp2_hyps1.lab` domain:
-<img width="1919" height="869" alt="Capture d&#39;écran 2025-11-22 092552" src="https://github.com/user-attachments/assets/9ac63588-f954-4ae0-a5f3-a5e0696ef79b" />
+<img width="1080" height="600" alt="Capture d&#39;écran 2025-11-22 092552" src="https://github.com/user-attachments/assets/9ac63588-f954-4ae0-a5f3-a5e0696ef79b" />
 
 * **Primary DC:** `DC-LAB01` (10.2.0.10)
 * **Secondary DC:** `dcss0202` (10.2.0.11)
