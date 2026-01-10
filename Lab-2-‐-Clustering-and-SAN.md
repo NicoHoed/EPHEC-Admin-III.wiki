@@ -152,7 +152,8 @@ The clustering and SAN configuration has been successfully completed.
 <details>
 <summary><h1>Tips, Troubleshooting & FAQ</h1></summary>
 
-## How to add a SAN to the Network ?
+<details>
+<summary><h2>How to add a SAN to the Network ?</h2></summary>
 
 To enable high availability and shared storage, we must configure a storage stack using **iSCSI** and **LVM**.
 
@@ -185,5 +186,11 @@ Use the iSCSI disk as the base storage :
 **The SAN is now fully functional and visible: our infrastructure successfully integrates both the iSCSI raw block storage and the LVM layer acting as the management system on top**
 
 ![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/2-6.png)
+</details>
 
+<details>
+<summary><h2>How to migrate a VM ?</h2></summary>
+oui
+
+</details>
 </details>
