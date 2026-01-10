@@ -190,3 +190,59 @@ The VM automatically received an IP via DHCP in the `10.2.0.x` range and had ful
 ![8](https://github.com/NicoHoed/Admin-III/blob/main/doc/Capture_decran_2025-10-20_163615.png)
 
 </details>
+
+<details>
+<summary><h1>Tips, Troubleshooting & FAQ</h1></summary>
+
+The infrastructure is not directly accessible from the outside. You must go through a Jump server to access the management subnet. If you are working from home, you must first connect via the VDI
+
+**How to connect to our infrastructure:**
+
+We use RDP (Remote Desktop Protocol) for the connection.
+
+image1
+
+- **Computer:** `193.190.65.82:33891`
+- **Username:** `stu02`
+
+Next, you will reach the Xrdp login screen:
+
+image2
+
+- **Username:** `stu02`
+- **Password:** `*****`
+
+You will then enter your machine environment running xfce.
+
+image3
+
+You can then open a web browser.
+Navigate to `https://hyp-01.lab.ephec-ti.be`
+
+image4 (skip une)
+
+- **Username:** `stu02`    
+- **Password:** `*****`
+
+You will be able to see the different available hypervisors.
+
+image5
+
+Our specific infrastructure is located on hyp-01:
+
+image6
+
+image7
+
+Enter the address `https://172.31.80.2:8006` in a new browser tab.
+
+image8
+
+- **Username:** `root`
+- **Password:** `*****`
+
+This is our machine 4021 (hyps0201), which functions as our nested hypervisor:
+
+image9
+
+</details>
