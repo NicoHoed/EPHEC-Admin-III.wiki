@@ -159,17 +159,15 @@ To enable high availability and shared storage, we must configure a storage stac
 In the Proxmox GUI, go to `Datacenter > Storage > Add > iSCSI` :
 ![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/2-1.png)
 
-https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/2-2.png
-
-**LVM Layer**: Add a new LVM volume via `Datacenter > Storage > Add > LVM`:
-https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/2-3.png
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/2-2.png)
+Add a new LVM volume via `Datacenter > Storage > Add > LVM`:
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/2-3.png)
 
 Use the iSCSI disk as the base storage :
-https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/2-4.png
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/2-4.png)
 
 **Check the "Shared" box** to allow both nodes to access the disks simultaneously :
-https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/2-5.png
-
-https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/2-6.png
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/2-5.png)
 
 </details>
