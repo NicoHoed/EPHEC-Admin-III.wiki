@@ -241,7 +241,7 @@ Enter the address `https://172.31.80.2:8006` in a new browser tab.
 - **Username:** `root`
 - **Password:** `*****`
 
-This is our machine 4021 (hyps0201), which functions as our nested hypervisor:
+This is our machine 4021 (hyps0201), which is one of our hypervisor:
 
 ![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/1-9.png)
 
