@@ -200,49 +200,49 @@ The infrastructure is not directly accessible from the outside. You must go thro
 
 We use RDP (Remote Desktop Protocol) for the connection.
 
-image1
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/1-1.png)
 
 - **Computer:** `193.190.65.82:33891`
 - **Username:** `stu02`
 
 Next, you will reach the Xrdp login screen:
 
-image2
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/1-2.png)
 
 - **Username:** `stu02`
 - **Password:** `*****`
 
 You will then enter your machine environment running xfce.
 
-image3
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/1-3.png)
 
 You can then open a web browser.
 Navigate to `https://hyp-01.lab.ephec-ti.be`
 
-image4 (skip une)
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/1-4.png)
 
 - **Username:** `stu02`    
 - **Password:** `*****`
 
 You will be able to see the different available hypervisors.
 
-image5
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/1-5.png)
 
 Our specific infrastructure is located on hyp-01:
 
-image6
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/1-6.png)
 
-image7
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/1-7.png)
 
 Enter the address `https://172.31.80.2:8006` in a new browser tab.
 
-image8
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/1-8.png)
 
 - **Username:** `root`
 - **Password:** `*****`
 
 This is our machine 4021 (hyps0201), which functions as our nested hypervisor:
 
-image9
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/1-9.png)
 
 </details>
