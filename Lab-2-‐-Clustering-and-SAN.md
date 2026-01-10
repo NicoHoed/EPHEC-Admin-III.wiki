@@ -206,7 +206,7 @@ Before initiating any migration, you must ensure that all local resources, such 
 
 The duration of the migration depends on where the virtual disk is located:
 
-If the VM's disk is stored locally, Proxmox must transfer the entire disk content over the network. This results in a noticeable but brief connection loss, typically around 3 seconds (or roughly a 3% packet loss in testing [check the results here](url)).
+If the VM's disk is stored locally, Proxmox must transfer the entire disk content over the network. This results in a noticeable but brief connection loss, typically around 3 seconds (or roughly a 3% packet loss in testing [check the results here](https://github.com/NicoHoed/EPHEC-Admin-III/wiki/Lab-2-%E2%80%90-Clustering-and-SAN#network-connectivity-test)).
 
 If the VM's disk is already located on the SAN (LVM), the process is much faster. Since both hypervisors can see the disk, Proxmox only needs to transfer the RAM and CPU registers. This results in near-zero downtime, often as low as 0.01s, making the transition virtually invisible to users.
 
