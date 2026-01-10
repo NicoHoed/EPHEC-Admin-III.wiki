@@ -164,16 +164,15 @@ To enable high availability and shared storage, we must configure a storage stac
 
 - iSCSI is a protocol that connects servers to storage resources over a TCP/IP network, providing low-level block access to remote disks.
 - It allows multiple hypervisors to treat a networked Logical Unit Number (LUN) as if it were a locally attached physical drive. 
-- This shared access is the foundation of your cluster, enabling virtual machines to move between physical hosts without moving their data.
+- This shared access is the foundation of our cluster, enabling virtual machines to move between physical hosts without moving their data.
    
 
 **Add a new LVM volume via `Datacenter > Storage > Add > LVM`:**
 
 ![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/2-3.png)
 
-- LVM is a flexible Linux tool used by Proxmox to manage storage partitions and create virtual disks for your machines4.
-- It is favored for being lightweight and easy to use, providing native support for essential features like snapshots5.
-- By layering LVM on top of your iSCSI connection and marking it as "shared," both Proxmox nodes 
+- LVM is a tool used by Proxmox to manage storage partitions and create virtual disks for our machines.
+- By layering LVM on top of our iSCSI connection and marking it as "shared," both Proxmox nodes gain the ability to manage the same storage volume simultaneously
 
 Use the iSCSI disk as the base storage :
 
