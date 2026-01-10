@@ -157,10 +157,13 @@ The clustering and SAN configuration has been successfully completed.
 To enable high availability and shared storage, we must configure a storage stack using **iSCSI** and **LVM**.
 
 In the Proxmox GUI, go to `Datacenter > Storage > Add > iSCSI` :
+
 ![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/2-1.png)
 
 ![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/2-2.png)
+
 Add a new LVM volume via `Datacenter > Storage > Add > LVM`:
+
 ![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/2-3.png)
 
 Use the iSCSI disk as the base storage :
@@ -168,6 +171,7 @@ Use the iSCSI disk as the base storage :
 ![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/2-4.png)
 
 **Check the "Shared" box** to allow both nodes to access the disks simultaneously :
+
 ![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/2-5.png)
 
 </details>
