@@ -232,6 +232,8 @@ Our specific infrastructure is located on hyp-01:
 
 ![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/1-6.png)
 
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/indications.png)
+
 ![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/1-7.png)
 
 Enter the address `https://172.31.80.2:8006` in a new browser tab.
