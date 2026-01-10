@@ -190,7 +190,25 @@ Use the iSCSI disk as the base storage :
 
 <details>
 <summary><h2>How to migrate a VM ?</h2></summary>
-oui
+
+If you want to migrate a VM like this :
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/2-7.png)
+
+Before initiating any migration, you must ensure that all local resources, such as mounted ISOs (CD/DVD drives) or local hardware passthrough, are detached from the VM.
+
+- Live Migration (VM is ON): This mode allows for maximum flexibility. You can migrate a VM between different storage types and filesystems while the machine is running.
+- Offline Migration (VM is OFF): This mode is more restrictive regarding storage. Typically, you cannot migrate a VM between different filesystem types (such as ZFS to LVM) if the machine is powered down; the storage types must be compatible for the move to succeed.
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/2-8.png)
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/2-9.png)
+
+The duration of the migration depends on where the virtual disk is located:
+
+If the VM's disk is stored locally, Proxmox must transfer the entire disk content over the network. This results in a noticeable but brief connection loss, typically around 3 seconds (or roughly a 3% packet loss in testing [check the results here](url)).
+
+If the VM's disk is already located on the SAN (LVM), the process is much faster. Since both hypervisors can see the disk, Proxmox only needs to transfer the RAM and CPU registers. This results in near-zero downtime, often as low as 0.01s, making the transition virtually invisible to users.
 
 </details>
 </details>
