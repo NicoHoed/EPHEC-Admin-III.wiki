@@ -182,4 +182,8 @@ Use the iSCSI disk as the base storage :
 
 ![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/2-5.png)
 
+**The SAN is now fully functional and visible: our infrastructure successfully integrates both the iSCSI raw block storage and the LVM layer acting as the management system on top**
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/2-6.png)
+
 </details>
