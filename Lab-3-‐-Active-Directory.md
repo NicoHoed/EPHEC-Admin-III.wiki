@@ -526,6 +526,22 @@ Get-GPResultantSetOfPolicy -ReportType Html -Path C:\rsop.html
 <details>
 <summary><h2>How can I manage the windows server ?</h2></summary>
 
+This is the win-serv machine :
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/32-1.png)
+
+When you log in, you should see this dashboard which is usefull to configure and manage everything :
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/32-2.png)
+
+You can acces a lot of tools using the `Tools` button :
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/32-3.png)
+
+In the `Active Directory Users and Computers` tool. You can see our windows client machine :
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/32-16.png)
+
 </details>
 
 <details>
@@ -536,15 +552,53 @@ Get-GPResultantSetOfPolicy -ReportType Html -Path C:\rsop.html
 <details>
 <summary><h2>How to add a user ?</h2></summary>
 
+With the `Active Directory Users and Computers` tool. You can see all of the users :
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/32-4.png)
+
+To create a new one, you can do this :
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/32-5.png)
+
+Then you enter the user informations :
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/32-6.png)
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/32-7.png)
+
+You can see the user has been added successfully :
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/32-8.png)
+
 </details>
 
 <details>
 <summary><h2>How can I add a user to a group ?</h2></summary>
 
+You can see in the Groups OU (Organizational Units) that we already have a `Students` group :
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/32-9.png)
+
+To add a user to this group, you should go in the Users OU, then, right click on the user and select `Add to a group...`
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/32-10.png)
+
+Then you can enter the object name (the `Students` group) :
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/32-11.png)
+
+You can see that the user was successfully added to the group :
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/32-12.png)
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/32-13.png)
+
 </details>
 
 <details>
 <summary><h2>How to create a new group ?</h2></summary>
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/32-15.png)
 
 </details>
 
