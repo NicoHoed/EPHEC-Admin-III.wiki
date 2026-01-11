@@ -611,4 +611,31 @@ You can see that the user was successfully added to the group :
 
 </details>
 
+<details>
+<summary><h2>Lab questions</h2></summary>
+
+### 1. What does the acronym "FSMO" stand for? Briefly explain the associated concept.
+
+FSMO stands for **Flexible Single Master Operations**
+
+Active Directory typically uses a multi-master model where any Domain Controller (DC) can make changes.
+However, for certain critical tasks where conflicts would be disastrous, a single DC is designated as the "Master" to handle that specific role. There are five FSMO roles (such as Schema Master or PDC Emulator) distributed across the forest and domain.
+
+### 2. What is a GPO? What is it for?
+
+GPO stands for **Group Policy Object**
+
+It is a collection of settings that allow administrators to centrally manage and enforce configurations for users and computers in an AD.
+
+GPOs are used to automate security settings (like password complexity), deploy software, or restrict user actions (like allowing RDP access for specific groups)
+
+### 3. In User Groups, what is the difference between a Security Group and a Distribution Group? What are the possible scopes and their meanings?
+
+- **Security Group:** Used to assign permissions to shared resources (files, printers, or RDP access) and can also be used as email distribution lists.
+    
+- **Distribution Group:** Used strictly for email distribution lists; they cannot be used to assign security permissions to resources.
+  
+
+</details>
+
 </details>
