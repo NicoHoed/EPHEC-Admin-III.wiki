@@ -604,4 +604,11 @@ You can see that the user was successfully added to the group :
 
 </details>
 
+<details>
+<summary><h2>How to manage Group Policy ?</h2></summary>
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/32-17.png)
+
+</details>
+
 </details>
