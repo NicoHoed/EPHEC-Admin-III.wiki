@@ -172,7 +172,10 @@ To enable high availability and shared storage, we must configure a storage stac
 
 ![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/2-3.png)
 
-- LVM is a tool used by Proxmox to manage storage partitions and create virtual disks for our machines.
+- LVM manage storage partitions and create virtual disks for our machines.
+
+> It's like NTFS, FAT32 or ext4... (so its a File System = FS)
+
 - By layering LVM on top of our iSCSI connection and marking it as "shared," both Proxmox nodes gain the ability to manage the same storage volume simultaneously
 
 Use the iSCSI disk as the base storage :
