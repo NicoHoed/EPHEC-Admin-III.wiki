@@ -547,6 +547,8 @@ In the `Active Directory Users and Computers` tool. You can see our windows clie
 <details>
 <summary><h2>How to add an OU (organizational Unit) ?</h2></summary>
 
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/32-14.png)
+
 </details>
 
 <details>
