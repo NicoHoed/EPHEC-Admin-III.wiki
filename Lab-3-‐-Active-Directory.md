@@ -503,51 +503,6 @@ Get-GPResultantSetOfPolicy -ReportType Html -Path C:\rsop.html
 <details>
 <summary><h2>Final Configuration Summary</h2></summary>
 
-### Network Architecture
-
-```
-                 Internet
-                     |
-                     |
-              ┌──────▼──────┐
-              │  Firewall   │
-              │ 10.2.0.254  │
-              └──────┬──────┘
-                     |
-      ┌──────────────┴──────────────┐
-      |         VLAN 20              |
-      |       10.2.0.0/24            |
-      └──────────────┬───────────────┘
-                     |
-      ┌──────────────┼───────────────┐
-      |              |                |
- ┌────▼────┐    ┌───▼────┐     ┌────▼────┐
- │ DC-LAB01│    │CLIENT  │     │ DHCP    │
- │10.2.0.10│    │-LAB01  │     │ Pool    │
- │         │    │ DHCP   │     │10.2.0.  │
- │ Roles:  │    │        │     │101-111  │
- │ AD DS   │    │        │     └─────────┘
- │ DNS     │    │        │
- │ DHCP    │    │        │
- │ Files   │    │        │
- └─────────┘    └────────┘
-```
-
-### Active Directory Structure
-
-```
-grp2_hyps1.lab
-├─ OU=Users
-│   └─ melmzn (Melmzn MOHAMED)
-│
-├─ OU=Groups
-│   └─ Students (Global Security Group)
-│       └─ Members: melmzn
-│
-└─ OU=Computers
-    └─ CLIENT-LAB01
-```
-
 ### Group Policy Objects
 
 **GPO 1: Password Policy** (Linked to domain)
@@ -562,5 +517,35 @@ grp2_hyps1.lab
 
 **GPO 3: Allow RDP for Students** (Linked to OU=Computers)
 - Students → Remote Desktop Users
+
+</details>
+
+<details>
+<summary><h1>Tips, Troubleshooting & FAQ</h1></summary>
+
+<details>
+<summary><h2>How can I manage the windows server ?</h2></summary>
+
+</details>
+
+<details>
+<summary><h2>How to add an OU (organizational Unit) ?</h2></summary>
+
+</details>
+
+<details>
+<summary><h2>How to add a user ?</h2></summary>
+
+</details>
+
+<details>
+<summary><h2>How can I add a user to a group ?</h2></summary>
+
+</details>
+
+<details>
+<summary><h2>How to create a new group ?</h2></summary>
+
+</details>
 
 </details>
