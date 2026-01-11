@@ -193,9 +193,7 @@ The promotion took 3-5 minutes and **automatically restarted** the server.
 
 After reboot, we logged in with:
 - Username: `GRP2HYPS1\Administrator`
-- Password: `Password123!`
-
-> ⚠️ The username now includes the NetBIOS domain name.
+- Password: `*****`
 
 ### Verifying Active Directory Installation
 
