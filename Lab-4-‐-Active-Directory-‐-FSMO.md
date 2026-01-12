@@ -421,5 +421,21 @@ You can choose between RID and PDC on this window :
 
 The transfer can only be done if both servers are online. If the master is not working, you should use the `ntdsutil` command to **Seize** the role.
 
+The PDC Emulator purppose is :
+
+- **Time Source**: It serves as the authoritative reference server for time synchronization across the entire domain.
+    
+- **Password Management**: It processes password changes as a priority to prevent conflicts and ensure immediate logins work across different controllers.
+    
+- **Account Lockout**: It centralizes failed login attempts to consistently enforce account lockout policies (anti-brute force).
+
+If the PDC is down, the following things can happen :
+
+- **Time Drift**: In the long term, client clocks will drift away from the correct time. If the time offset exceeds 5 minutes, **Kerberos** authentication will fail completely.
+    
+- **Authentication Issues**: If a user updates their password on one Domain Controller (DC) and tries to log in using another, there may be a delay or a login refusal because the PDC is unavailable to validate the change immediately.
+    
+- **Lockout Inconsistency**: An account might be correctly locked out on one DC but remain accessible on another due to the lack of a central authority for failed attempts.
+
 </details>
 </details>
