@@ -214,4 +214,18 @@ If the VM's disk is stored locally, Proxmox must transfer the entire disk conten
 If the VM's disk is already located on the SAN (LVM), the process is much faster. Since both hypervisors can see the disk, Proxmox only needs to transfer the RAM and CPU registers. This results in near-zero downtime, often as low as 0.01s, making the transition virtually invisible to users.
 
 </details>
+
+<details>
+<summary><h2>How to create/join a cluster ?</h2></summary>
+
+First, you need 2 hypervisors, the one that will join the cluster cannot have VMs on it (see: top of the page)
+
+Then you can go to Datacenter > Cluster > create cluster. You can go to `join information` and copy the key.
+
+On the second hypervisor (the one that is joining), go to Datacenter > Cluster > Join Cluster
+
+Paste the key and enter the root password of the first node.
+
+
+</details>
 </details>
