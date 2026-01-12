@@ -222,10 +222,16 @@ First, you need 2 hypervisors, the one that will join the cluster cannot have VM
 
 Then you can go to Datacenter > Cluster > create cluster. You can go to `join information` and copy the key.
 
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/c-1.png)
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/c-2.png)
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/c-3.png)
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/c-4.png)
+
 On the second hypervisor (the one that is joining), go to Datacenter > Cluster > Join Cluster
-
 Paste the key and enter the root password of the first node.
-
 
 </details>
 </details>
