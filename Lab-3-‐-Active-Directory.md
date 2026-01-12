@@ -609,6 +609,16 @@ You can see that the user was successfully added to the group :
 
 ![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/32-17.png)
 
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/32-18.png)
+
+Here, i'm gonna create a `test` group policy. You can go to security settings > account policies and change settings about passwords and accounts.
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/32-19.png)
+
+This is an exemple of password policy :
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/32-20.png)
+
 </details>
 
 <details>
