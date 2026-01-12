@@ -214,7 +214,7 @@ Then we must add firewall rules (Firewall > rules). For NMS, we need to allow IC
 In proxmox, go to the `network` menu and add a VLAN
 The linux bridge must be VLAN aware
 
-
+During the LibreNMS VM creation, you can assign this VLAN
 
 </details>
 </details>
