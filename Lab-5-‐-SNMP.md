@@ -193,6 +193,27 @@ An **SNMP Trap** is an asynchronous notification sent by the agent to the manage
 <details>
 <summary><h2>How to create a vlan for libre NMS ?</h2></summary>
 
+We go to interfaces > VLAN :
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/n1.png)
+
+We create a vlan :
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/n2.png)
+
+We need to assign the interface : Interface > Assignement > Vlan 
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/n4.png)
+
+Configure (set an IP) :
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/n5.png)
+
+Then we must add firewall rules (Firewall > rules). For NMS, we need to allow ICMP and UDP (UDP -> port 161)
+
+In proxmox, go to the `network` menu and add a VLAN
+The linux bridge must be VLAN aware
+
 
 
 </details>
