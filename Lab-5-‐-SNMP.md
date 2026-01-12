@@ -186,3 +186,14 @@ An **SNMP Trap** is an asynchronous notification sent by the agent to the manage
 | VLAN 20 connectivity | Configure pfSense gateway 10.2.0.254 |
 
 </details>
+
+<details>
+<summary><h1>Tips, Troubleshooting & FAQ</h1></summary>
+
+<details>
+<summary><h2>How to create a vlan for libre NMS ?</h2></summary>
+
+
+
+</details>
+</details>
