@@ -401,3 +401,25 @@ We shouldn't wait for a user to complain that they can't log in. We need monitor
 Finally, technology fails. The best defense is a written "Disaster Recovery Plan." Teams should regularly practice the steps we performed in this lab (transferring and seizing roles) in a test environment so they don't panic when it happens in production.
 
 </details>
+
+<details>
+<summary><h1>Tips, Troubleshooting & FAQ</h1></summary>
+
+<details>
+<summary><h2>How to migrate RID/PDC ?</h2></summary>
+
+If you add a new domain controller and you want to transfer the RID master or PDC role :
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/4-1.png)
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/4-2.png)
+
+You can choose between RID and PDC on this window :
+
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/4-3.png)
+![alt](https://github.com/NicoHoed/EPHEC-Admin-III/blob/main/doc/4-4.png)
+
+The transfer can only be done if both servers are online. If the master is not working, you should use the `ntdsutil` command to **Seize** the role.
+
+</details>
+</details>
