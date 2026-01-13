@@ -644,7 +644,20 @@ GPOs are used to automate security settings (like password complexity), deploy s
 - **Security Group:** Used to assign permissions to shared resources (files, printers, or RDP access) and can also be used as email distribution lists.
     
 - **Distribution Group:** Used strictly for email distribution lists; they cannot be used to assign security permissions to resources.
-  
+
+</details>
+
+<details>
+<summary><h2>How to add a DC (Domain Controller)?</h2></summary>
+
+Adding a second Domain Controller is essential for redundancy. Here are the key requirements to ensure a successful integration:
+
+* **Static IP Requirement**: A Domain Controller must always have a **Static IP address**. Using DHCP for a DC is not supported as it would cause DNS resolution failures for the rest of the domain.
+* **Role Installation**: Before promoting the server, you must install the **Active Directory Domain Services (AD DS)** role along with the necessary management tools via Server Manager or PowerShell.
+* **DNS Configuration for Joining**: When joining an existing domain, the new server's network adapter **must** point to the existing DC as its primary DNS server. This allows the new server to locate the domain's SRV records and contact the existing forest.
+* **Version Constraints (Functional Levels)**: To add a new DC, its Windows Server version must be **equal to or higher** than the current **Forest Functional Level (FFL)**. For example, if your forest is set to a "Windows Server 2025" functional level, you cannot add a DC running Windows Server 2022. However, you can always add a newer version to an older forest.
+
+**Pro-Tip**: After the promotion, remember to change the DNS settings of the new DC so it points to itself (127.0.0.1) as the primary DNS and the other DC as secondary for optimal resolution.
 
 </details>
 
