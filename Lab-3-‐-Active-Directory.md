@@ -657,6 +657,8 @@ Adding a second Domain Controller is essential for redundancy. Here are the key 
 * **DNS Configuration for Joining**: When joining an existing domain, the new server's network adapter **must** point to the existing DC as its primary DNS server. This allows the new server to locate the domain's SRV records and contact the existing forest.
 * **Version Constraints (Functional Levels)**: To add a new DC, its Windows Server version must be **equal to or higher** than the current **Forest Functional Level (FFL)**. For example, if your forest is set to a "Windows Server 2025" functional level, you cannot add a DC running Windows Server 2022. However, you can always add a newer version to an older forest.
 
+server manager > manage > add roles and features.
+
 **Pro-Tip**: After the promotion, remember to change the DNS settings of the new DC so it points to itself (127.0.0.1) as the primary DNS and the other DC as secondary for optimal resolution.
 
 </details>
